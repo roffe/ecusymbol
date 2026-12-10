@@ -11,9 +11,10 @@ package symbol
 // There are no symbols in the firmware. Every curve goes through one lookup
 // whose call sites give the whole definition (descriptor, axis, data, rows);
 // those definitions are mined from the code and embedded per software part.
-// Axes are stored descending with sentinels at both ends, as the code reads
-// them. A curve with one row per vehicle variant comes out as one symbol per
-// row (_v0, _v1).
+// The firmware stores a curve's axis descending, with sentinels at both ends;
+// curves are presented ascending (axis and data reversed together) and stored
+// back descending. A curve with one row per vehicle variant comes out as one
+// symbol per row (_v0, _v1).
 //
 // Symbols hold their values big endian, like every other ECU here; they are
 // swapped from and back to the little endian image when loading and saving.
@@ -85,10 +86,11 @@ type rdcmDefs struct {
 }
 
 type RDCMFile struct {
-	image  []byte
-	module bool // loaded from, and saved as, an SPS module file
-	ranges []rdcmRange
-	part   string
+	image    []byte
+	module   bool // loaded from, and saved as, an SPS module file
+	ranges   []rdcmRange
+	part     string
+	reversed map[*Symbol]bool // values in the opposite order to the image
 	*Collection
 }
 
@@ -184,7 +186,8 @@ func NewRDCMFile(data []byte, printFunc func(string)) (FirmwareFile, error) {
 	if err := json.Unmarshal(raw, &defs); err != nil {
 		return nil, err
 	}
-	symbols, axisInfo := rdcmSymbols(f.image, &defs)
+	symbols, axisInfo, reversed := rdcmSymbols(f.image, &defs)
+	f.reversed = reversed
 	axisTranslator[ECU_RDCM] = axisInfo
 	f.Collection = NewCollection(symbols...)
 	if printFunc != nil {
@@ -193,11 +196,16 @@ func NewRDCMFile(data []byte, printFunc func(string)) (FirmwareFile, error) {
 	return f, nil
 }
 
-func rdcmSymbols(image []byte, defs *rdcmDefs) ([]*Symbol, AxisInformation) {
+func rdcmSymbols(image []byte, defs *rdcmDefs) ([]*Symbol, AxisInformation, map[*Symbol]bool) {
 	var symbols []*Symbol
 	axisInfo := make(AxisInformation)
-	add := func(name string, addr uint32, count int, typ string) {
-		symbols = append(symbols, rdcmSymbol(image, name, len(symbols), addr, count, typ))
+	reversed := make(map[*Symbol]bool)
+	add := func(name string, addr uint32, count int, typ string, rev bool) {
+		s := rdcmSymbol(image, name, len(symbols), addr, count, typ, rev)
+		if rev {
+			reversed[s] = true
+		}
+		symbols = append(symbols, s)
 	}
 	for _, c := range defs.Curves {
 		as, ds := rdcmTypeSize(c.AxisType), rdcmTypeSize(c.DataType)
@@ -206,29 +214,29 @@ func rdcmSymbols(image []byte, defs *rdcmDefs) ([]*Symbol, AxisInformation) {
 			if c.Rows > 1 {
 				name += fmt.Sprintf("_v%d", row)
 			}
-			add(name+".x", c.Axis+uint32(row*c.Points*as), c.Points, c.AxisType)
-			add(name, c.Data+uint32(row*c.Points*ds), c.Points, c.DataType)
+			add(name+".x", c.Axis+uint32(row*c.Points*as), c.Points, c.AxisType, true)
+			add(name, c.Data+uint32(row*c.Points*ds), c.Points, c.DataType, true)
 			axisInfo[name] = Axis{X: name + ".x", Z: name, XDescription: c.Input, ZDescription: c.Description}
 		}
 	}
 	for _, t := range defs.Tables {
-		add(t.ID+".temperature", t.ColAxis, t.Cols, t.Type)
-		add(t.ID+".request", t.RowAxis, t.Rows, t.Type)
-		add(t.ID, t.Data, t.Rows*t.Cols, t.Type)
+		add(t.ID+".temperature", t.ColAxis, t.Cols, t.Type, false)
+		add(t.ID+".request", t.RowAxis, t.Rows, t.Type, false)
+		add(t.ID, t.Data, t.Rows*t.Cols, t.Type, false)
 		axisInfo[t.ID] = Axis{
 			X: t.ID + ".temperature", Y: t.ID + ".request", Z: t.ID,
 			XDescription: "temperature, " + t.ColUnit, YDescription: "request", ZDescription: t.Name + ", mA",
 		}
 	}
 	for _, s := range defs.Scalars {
-		add(fmt.Sprintf("C%04X", s.Addr), s.Addr, 1, rdcmScalarType(s.Size))
+		add(fmt.Sprintf("C%04X", s.Addr), s.Addr, 1, rdcmScalarType(s.Size), false)
 	}
 	for _, s := range defs.VariantScalars {
 		for v := range defs.Variants {
-			add(fmt.Sprintf("C%04X_v%d", s.Addr, v), s.Addr+uint32(v*s.Size), 1, rdcmScalarType(s.Size))
+			add(fmt.Sprintf("C%04X_v%d", s.Addr, v), s.Addr+uint32(v*s.Size), 1, rdcmScalarType(s.Size), false)
 		}
 	}
-	return symbols, axisInfo
+	return symbols, axisInfo, reversed
 }
 
 func rdcmTypeSize(t string) int {
@@ -248,7 +256,7 @@ func rdcmScalarType(size int) string {
 	return "u16"
 }
 
-func rdcmSymbol(image []byte, name string, number int, addr uint32, count int, typ string) *Symbol {
+func rdcmSymbol(image []byte, name string, number int, addr uint32, count int, typ string, rev bool) *Symbol {
 	size := rdcmTypeSize(typ)
 	var flags uint8
 	switch size {
@@ -268,8 +276,21 @@ func rdcmSymbol(image []byte, name string, number int, addr uint32, count int, t
 		Type:             flags,
 		Correctionfactor: 1,
 	}
-	s.SetData(swapWords(image[addr:addr+uint32(count*size)], size))
+	b := swapWords(image[addr:addr+uint32(count*size)], size)
+	if rev {
+		b = reverseValues(b, size)
+	}
+	s.SetData(b)
 	return s
+}
+
+// reverseValues returns b with its size-byte values in the opposite order.
+func reverseValues(b []byte, size int) []byte {
+	out := make([]byte, len(b))
+	for i := 0; i+size <= len(b); i += size {
+		copy(out[len(b)-i-size:], b[i:i+size])
+	}
+	return out
 }
 
 // swapWords returns b with every size-byte value reversed: little endian image
@@ -312,7 +333,11 @@ func (f *RDCMFile) Save(filename string) error {
 // word sum of the module file zero.
 func (f *RDCMFile) writeBack() {
 	for _, s := range f.Symbols() {
-		copy(f.image[s.Address:], swapWords(s.data, s.elemSize()))
+		b := s.data
+		if f.reversed[s] {
+			b = reverseValues(b, s.elemSize())
+		}
+		copy(f.image[s.Address:], swapWords(b, s.elemSize()))
 	}
 	binary.LittleEndian.PutUint16(f.image[rdcmAppFixup:], 0)
 	var sum uint16

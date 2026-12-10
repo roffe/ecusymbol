@@ -56,6 +56,9 @@ func Load(filename string, data []byte, printFunc func(string)) (ECUType, Firmwa
 	case ECU_AW55:
 		sym, err := NewAW55File(data, printFunc)
 		return ECU_AW55, sym, err
+	case ECU_RDCM:
+		sym, err := NewRDCMFile(data, printFunc)
+		return ECU_RDCM, sym, err
 	default:
 		return -1, nil, fmt.Errorf("unknown file format: %s", filename)
 	}

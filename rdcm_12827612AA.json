@@ -1,0 +1,2398 @@
+{
+ "part": "12827612AA",
+ "variants": 2,
+ "variantCodes": [
+  0,
+  1
+ ],
+ "curves": [
+  {
+   "desc": 24722,
+   "axis": 24714,
+   "data": 24706,
+   "points": 4,
+   "rows": 1,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBHLSC: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 24742,
+   "axis": 24734,
+   "data": 24726,
+   "points": 4,
+   "rows": 1,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBHLSC: f(0xF19BE, interface 0xE780 taken in mode 0xE7C2 == 0xC)",
+   "input": "0xF19BE, interface 0xE780 taken in mode 0xE7C2 == 0xC",
+   "nameSource": "hand: read thr_CtrlDBHLSCLimitedThread; mode 0xC looks like a test mode, not confirmed"
+  },
+  {
+   "desc": 24772,
+   "axis": 24758,
+   "data": 24744,
+   "points": 7,
+   "rows": 1,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlDBHLSC: f(eLSD temperature)",
+   "input": "eLSD temperature",
+   "nameSource": "hand: read the callers: FUN_046410(.., FUN_046ca8()), Q13 temperature estimate; axis -20..110"
+  },
+  {
+   "desc": 24830,
+   "axis": 24822,
+   "data": 24814,
+   "points": 4,
+   "rows": 1,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlDBHLSC: eLSD request nonlinearity, f(scaled request)",
+   "input": "scaled request",
+   "nameSource": "hand: read FUN_0468c8: x is the request after the offset/scale and T6126, T6134 corrections (gregrolka: rear L/R difference minus yaw)"
+  },
+  {
+   "desc": 24848,
+   "axis": 24840,
+   "data": 24832,
+   "points": 4,
+   "rows": 1,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlDBHLSC: inverse of T60FE, f(scaled value)",
+   "input": "scaled value",
+   "nameSource": "hand: read FUN_04661e: runs the FUN_0468c8 chain backwards; axis and data mirror T60FE"
+  },
+  {
+   "desc": 24870,
+   "axis": 24860,
+   "data": 24850,
+   "points": 5,
+   "rows": 1,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlDBHLSC: eLSD request correction, f(eLSD temperature)",
+   "input": "eLSD temperature",
+   "nameSource": "hand: read FUN_0468c8 + gregrolka; x = FUN_046ca8, Q13 temperature estimate"
+  },
+  {
+   "desc": 24884,
+   "axis": 24878,
+   "data": 24872,
+   "points": 3,
+   "rows": 1,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBHLSC: eLSD request correction, f(|RearLRSpeedDiff|)",
+   "input": "|RearLRSpeedDiff|",
+   "nameSource": "hand: read FUN_0468c8 + gregrolka"
+  },
+  {
+   "desc": 24906,
+   "axis": 24896,
+   "data": 24886,
+   "points": 5,
+   "rows": 1,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBHLSC: eLSD budget drain, f(request)",
+   "input": "request",
+   "nameSource": "hand: read FUN_046b90: 0xF19C8 -= max(T614A(request), T615C(temperature)) / 100 each cycle, refilled to cal 0x60E8 at zero request; scales the factor 0xF19CA"
+  },
+  {
+   "desc": 24924,
+   "axis": 24916,
+   "data": 24908,
+   "points": 4,
+   "rows": 1,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlDBHLSC: eLSD budget drain, f(eLSD temperature)",
+   "input": "eLSD temperature",
+   "nameSource": "hand: read FUN_046b90, axis 40..55 fits degC"
+  },
+  {
+   "desc": 25096,
+   "axis": 25088,
+   "data": 25080,
+   "points": 4,
+   "rows": 1,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlHLSC: clutch slip limit vs driver torque",
+   "input": "",
+   "nameSource": "gregrolka"
+  },
+  {
+   "desc": 25118,
+   "axis": 25108,
+   "data": 25098,
+   "points": 5,
+   "rows": 1,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlHLSC: clutch slip limit vs coupling temperature",
+   "input": "",
+   "nameSource": "gregrolka; axis -40..120"
+  },
+  {
+   "desc": 25128,
+   "axis": 25124,
+   "data": 25120,
+   "points": 2,
+   "rows": 1,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlHLSC: clutch slip limit vs front axle slip",
+   "input": "",
+   "nameSource": "gregrolka"
+  },
+  {
+   "desc": 25150,
+   "axis": 25140,
+   "data": 25130,
+   "points": 5,
+   "rows": 1,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlHLSC: clutch slip limit vs engine speed",
+   "input": "",
+   "nameSource": "gregrolka"
+  },
+  {
+   "desc": 25208,
+   "axis": 25200,
+   "data": 25192,
+   "points": 4,
+   "rows": 1,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(|0xF1904 x VehRefSpeed / 2048|)",
+   "input": "|0xF1904 x VehRefSpeed / 2048|",
+   "nameSource": "hand: read FUN_043a9c; 0xF1904 from FUN_0442ca (CtrlDBVehicle), product looks yaw rate like"
+  },
+  {
+   "desc": 25286,
+   "axis": 25276,
+   "data": 25266,
+   "points": 5,
+   "rows": 1,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlRefGen: f(VehRefSpeed?)",
+   "input": "VehRefSpeed?",
+   "nameSource": "hand: two call paths (VehRefSpeed, 0xF171E)"
+  },
+  {
+   "desc": 25308,
+   "axis": 25298,
+   "data": 25288,
+   "points": 5,
+   "rows": 1,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlRefGen: f(VehRefSpeed?)",
+   "input": "VehRefSpeed?",
+   "nameSource": "hand: two call paths (VehRefSpeed, 0xF171E)"
+  },
+  {
+   "desc": 25326,
+   "axis": 25318,
+   "data": 25310,
+   "points": 4,
+   "rows": 1,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlRefGen: f(VehRefSpeed?)",
+   "input": "VehRefSpeed?",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 25406,
+   "axis": 25392,
+   "data": 25378,
+   "points": 7,
+   "rows": 1,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBVehicle: bicycle model f(speed squared?)",
+   "input": "speed squared?",
+   "nameSource": "axis up to 40000; FUN_043b76 (LatAccel, VehRefSpeed, YawRate); guess"
+  },
+  {
+   "desc": 25440,
+   "axis": 25424,
+   "data": 25408,
+   "points": 8,
+   "rows": 1,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBVehicle: arccos table (cos x 256 to angle)",
+   "input": "",
+   "nameSource": "axis 256..128 is cos x 256; FUN_043b76 (bicycle model inputs LatAccel, VehRefSpeed, YawRate)"
+  },
+  {
+   "desc": 25490,
+   "axis": 25480,
+   "data": 25470,
+   "points": 5,
+   "rows": 1,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBVehicle: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28770,
+   "axis": 26086,
+   "data": 27426,
+   "points": 8,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlInput: pedal to driver torque factor",
+   "input": "",
+   "nameSource": "trace + gregrolka"
+  },
+  {
+   "desc": 28772,
+   "axis": 26118,
+   "data": 27458,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace + gregrolka (eLSD reference speed)"
+  },
+  {
+   "desc": 28774,
+   "axis": 26134,
+   "data": 27474,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(YawSignal2)",
+   "input": "YawSignal2",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28776,
+   "axis": 26154,
+   "data": 27494,
+   "points": 5,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(DriveTorqueEst)",
+   "input": "DriveTorqueEst",
+   "nameSource": "trace (0xF18F6)"
+  },
+  {
+   "desc": 28778,
+   "axis": 26174,
+   "data": 27514,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(VehRefSpeed?)",
+   "input": "VehRefSpeed?",
+   "nameSource": "hand: two call paths (VehRefSpeed, 0xF19A0); speed scale axis"
+  },
+  {
+   "desc": 28780,
+   "axis": 26190,
+   "data": 27530,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(|ObserverStateA|)",
+   "input": "|ObserverStateA|",
+   "nameSource": "hand: slice in FUN_044fb0"
+  },
+  {
+   "desc": 28782,
+   "axis": 26206,
+   "data": 27546,
+   "points": 4,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(RearLRSpeedDiffSigned - local)",
+   "input": "RearLRSpeedDiffSigned - local",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28784,
+   "axis": 26222,
+   "data": 27562,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(VehRefSpeed?)",
+   "input": "VehRefSpeed?",
+   "nameSource": "hand: two call paths (VehRefSpeed, 0xF19A0); speed scale axis"
+  },
+  {
+   "desc": 28786,
+   "axis": 26238,
+   "data": 27578,
+   "points": 2,
+   "rows": 2,
+   "axisType": "u8",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(0xF19EA), 2 points, data 0: unused here",
+   "input": "0xF19EA",
+   "nameSource": "hand: read FUN_045bc2"
+  },
+  {
+   "desc": 28788,
+   "axis": 26242,
+   "data": 27586,
+   "points": 5,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(0xF19EA - filtered 0xF19EA)",
+   "input": "0xF19EA - filtered 0xF19EA",
+   "nameSource": "hand: read FUN_045bc2: input minus its own low pass (0xF19A2), a rate / high pass"
+  },
+  {
+   "desc": 28790,
+   "axis": 26262,
+   "data": 27606,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28792,
+   "axis": 26282,
+   "data": 27626,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(|LatAccelFilt|)",
+   "input": "|LatAccelFilt|",
+   "nameSource": "hand: slice in FUN_04598e"
+  },
+  {
+   "desc": 28794,
+   "axis": 26298,
+   "data": 27642,
+   "points": 4,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(RefSpeedEstAux)",
+   "input": "RefSpeedEstAux",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28796,
+   "axis": 26314,
+   "data": 27658,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: eLSD gain, f(VehRefSpeed), flag 0xF198F set",
+   "input": "VehRefSpeed",
+   "nameSource": "hand: read FUN_045424"
+  },
+  {
+   "desc": 28798,
+   "axis": 26334,
+   "data": 27678,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: eLSD gain, f(VehRefSpeed), flag 0xF198F clear",
+   "input": "VehRefSpeed",
+   "nameSource": "hand: read FUN_045424"
+  },
+  {
+   "desc": 28800,
+   "axis": 26354,
+   "data": 27698,
+   "points": 6,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: eLSD limit, f(|LatAccelFilt|)",
+   "input": "|LatAccelFilt|",
+   "nameSource": "hand: slice in FUN_045424 (p2 = 0xF18E2)"
+  },
+  {
+   "desc": 28802,
+   "axis": 26378,
+   "data": 27722,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: eLSD limit, f(filtered |ObserverStateA|)",
+   "input": "filtered |ObserverStateA|",
+   "nameSource": "hand: slice in FUN_045424 (p3 = 0xF1AAE, filtered into 0xF1998)"
+  },
+  {
+   "desc": 28804,
+   "axis": 26398,
+   "data": 27742,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: eLSD limit, f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "hand: slice in FUN_045424 (p1)"
+  },
+  {
+   "desc": 28806,
+   "axis": 26418,
+   "data": 27762,
+   "points": 4,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: eLSD gain, f(PropTorque)",
+   "input": "PropTorque",
+   "nameSource": "hand: read FUN_045424 + FUN_045068: p4 = FUN_045068 param 2 = 0xF1902"
+  },
+  {
+   "desc": 28808,
+   "axis": 26434,
+   "data": 27778,
+   "points": 5,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "s16",
+   "description": "CtrlDBRefGen: f(rear L/R difference minus yaw, 0xF1964)",
+   "input": "rear L/R difference minus yaw, 0xF1964",
+   "nameSource": "gregrolka; trace: FUN_045766 result"
+  },
+  {
+   "desc": 28810,
+   "axis": 26454,
+   "data": 27798,
+   "points": 6,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(DriveTorqueEst)",
+   "input": "DriveTorqueEst",
+   "nameSource": "trace (0xF18F6) + gregrolka (engine torque)"
+  },
+  {
+   "desc": 28812,
+   "axis": 26478,
+   "data": 27822,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "hand: slice in thr_CtrlDBRefGenThread (x = FUN_041c14())"
+  },
+  {
+   "desc": 28814,
+   "axis": 26498,
+   "data": 27842,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlDBRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28816,
+   "axis": 26514,
+   "data": 27858,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlDBRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28818,
+   "axis": 26530,
+   "data": 27874,
+   "points": 7,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(signed CAN 0x180 value)",
+   "input": "signed CAN 0x180 value",
+   "nameSource": "gregrolka (0x180 signal)"
+  },
+  {
+   "desc": 28820,
+   "axis": 26558,
+   "data": 27902,
+   "points": 4,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(RefSpeedEstAux)",
+   "input": "RefSpeedEstAux",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28822,
+   "axis": 26574,
+   "data": 27918,
+   "points": 4,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(turn direction +/-1), data 0: unused here",
+   "input": "turn direction +/-1",
+   "nameSource": "hand: read FUN_03e9a8 / FUN_03ec7e"
+  },
+  {
+   "desc": 28824,
+   "axis": 26590,
+   "data": 27934,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed?)",
+   "input": "VehRefSpeed?",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28826,
+   "axis": 26610,
+   "data": 27954,
+   "points": 2,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(peak held lateral excess 0xF17D2)",
+   "input": "peak held lateral excess 0xF17D2",
+   "nameSource": "hand: read FUN_03ef0a: 0xF17D2 = decaying (cal 0x646E) peak of max(0, LatAccel - T7098(speed))"
+  },
+  {
+   "desc": 28828,
+   "axis": 26618,
+   "data": 27962,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed?)",
+   "input": "VehRefSpeed?",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28830,
+   "axis": 26634,
+   "data": 27978,
+   "points": 6,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed? & 0xff)",
+   "input": "VehRefSpeed? & 0xff",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28832,
+   "axis": 26658,
+   "data": 28002,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed?)",
+   "input": "VehRefSpeed?",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28834,
+   "axis": 26674,
+   "data": 28018,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed?)",
+   "input": "VehRefSpeed?",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28836,
+   "axis": 26690,
+   "data": 28034,
+   "points": 5,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(RefSpeedEstAux)",
+   "input": "RefSpeedEstAux",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28838,
+   "axis": 26710,
+   "data": 28054,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed?)",
+   "input": "VehRefSpeed?",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28840,
+   "axis": 26730,
+   "data": 28074,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed?)",
+   "input": "VehRefSpeed?",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28842,
+   "axis": 26746,
+   "data": 28090,
+   "points": 5,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(min of T70A4 / T70A8 outputs)",
+   "input": "min of T70A4 / T70A8 outputs",
+   "nameSource": "hand: read FUN_03d600: a curve over other curves' outputs"
+  },
+  {
+   "desc": 28844,
+   "axis": 26766,
+   "data": 28110,
+   "points": 2,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehAccel - RefSpeedEstAux)",
+   "input": "VehAccel - RefSpeedEstAux",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28846,
+   "axis": 26774,
+   "data": 28118,
+   "points": 2,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(YawSignal)",
+   "input": "YawSignal",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28848,
+   "axis": 26782,
+   "data": 28126,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlRefGen: f(VehRefSpeed?)",
+   "input": "VehRefSpeed?",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28850,
+   "axis": 26798,
+   "data": 28142,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlRefGen: f(VehRefSpeed?)",
+   "input": "VehRefSpeed?",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28852,
+   "axis": 26818,
+   "data": 28162,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlRefGen: f(YawSignal2)",
+   "input": "YawSignal2",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28854,
+   "axis": 26834,
+   "data": 28178,
+   "points": 3,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlRefGen: f(VehRefSpeed?)",
+   "input": "VehRefSpeed?",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28856,
+   "axis": 26846,
+   "data": 28190,
+   "points": 9,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehAccel)",
+   "input": "VehAccel",
+   "nameSource": "trace (gregrolka: engine torque actual)"
+  },
+  {
+   "desc": 28858,
+   "axis": 26882,
+   "data": 28226,
+   "points": 6,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehAccel2 - RefSpeedEstAux)",
+   "input": "VehAccel2 - RefSpeedEstAux",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28860,
+   "axis": 26906,
+   "data": 28250,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace + gregrolka (reference speed)"
+  },
+  {
+   "desc": 28862,
+   "axis": 26926,
+   "data": 28270,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28864,
+   "axis": 26942,
+   "data": 28286,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28866,
+   "axis": 26958,
+   "data": 28302,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28868,
+   "axis": 26978,
+   "data": 28322,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(YawSignal)",
+   "input": "YawSignal",
+   "nameSource": "trace (0xF1874) + gregrolka (yaw, unconfirmed)"
+  },
+  {
+   "desc": 28870,
+   "axis": 26998,
+   "data": 28342,
+   "points": 6,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlRefGen: f(AxleRatioMismatch)",
+   "input": "AxleRatioMismatch",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28872,
+   "axis": 27022,
+   "data": 28366,
+   "points": 6,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "u16",
+   "description": "CtrlRefGen: f(EngSpdOverRatio1 - ClutchInSpeed)",
+   "input": "EngSpdOverRatio1 - ClutchInSpeed",
+   "nameSource": "trace (0xF1724/0xF172E); gregrolka: engine speed"
+  },
+  {
+   "desc": 28874,
+   "axis": 27046,
+   "data": 28390,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28876,
+   "axis": 27062,
+   "data": 28406,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28878,
+   "axis": 27078,
+   "data": 28422,
+   "points": 6,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28880,
+   "axis": 27102,
+   "data": 28446,
+   "points": 6,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28882,
+   "axis": 27126,
+   "data": 28470,
+   "points": 6,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28884,
+   "axis": 27150,
+   "data": 28494,
+   "points": 6,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28886,
+   "axis": 27174,
+   "data": 28518,
+   "points": 6,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(YawSignal)",
+   "input": "YawSignal",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28888,
+   "axis": 27198,
+   "data": 28542,
+   "points": 4,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: shaping of a summed request (T70D0..T70D4 outputs)",
+   "input": "",
+   "nameSource": "hand: read FUN_03c818; axis 0, -800, data follows x below 0"
+  },
+  {
+   "desc": 28890,
+   "axis": 27214,
+   "data": 28558,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28892,
+   "axis": 27230,
+   "data": 28574,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28894,
+   "axis": 27246,
+   "data": 28590,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "trace"
+  },
+  {
+   "desc": 28896,
+   "axis": 27262,
+   "data": 28606,
+   "points": 3,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(FrontAxleSpeed - 0xF178A), step shaped",
+   "input": "FrontAxleSpeed - 0xF178A",
+   "nameSource": "hand: slice in FUN_03c818"
+  },
+  {
+   "desc": 28898,
+   "axis": 27274,
+   "data": 28618,
+   "points": 3,
+   "rows": 2,
+   "axisType": "s16",
+   "dataType": "s16",
+   "description": "CtrlRefGen: f(RearAxleSpeed - 0xF173A), step shaped",
+   "input": "RearAxleSpeed - 0xF173A",
+   "nameSource": "hand: slice in FUN_03c818"
+  },
+  {
+   "desc": 28900,
+   "axis": 27286,
+   "data": 28630,
+   "points": 6,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlDBVehicle: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28902,
+   "axis": 27310,
+   "data": 28654,
+   "points": 9,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlVehicle: time constant to filter coefficient (x = cal 0x61A6 at one call)",
+   "input": "",
+   "nameSource": "hand: read FUN_0400c6; axis 190..9541 / data falls like a coefficient"
+  },
+  {
+   "desc": 28904,
+   "axis": 27346,
+   "data": 28690,
+   "points": 6,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlDBVehicle/CtrlVehicle: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28906,
+   "axis": 27370,
+   "data": 28714,
+   "points": 4,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "s16",
+   "description": "CtrlVehicle: f(VehRefSpeed)",
+   "input": "VehRefSpeed",
+   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+  },
+  {
+   "desc": 28908,
+   "axis": 27386,
+   "data": 28730,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlVehicle: f(|0xF1A80|)",
+   "input": "|0xF1A80|",
+   "nameSource": "hand: slice in FUN_0488d0"
+  },
+  {
+   "desc": 28910,
+   "axis": 27406,
+   "data": 28750,
+   "points": 5,
+   "rows": 2,
+   "axisType": "u16",
+   "dataType": "u16",
+   "description": "CtrlVehicle: f(|local value in FUN_0488d0|)",
+   "input": "|local value in FUN_0488d0|",
+   "nameSource": "hand: slice in FUN_0488d0, not read further"
+  }
+ ],
+ "tables": [
+  {
+   "id": "CoilCurrentELSD",
+   "name": "eLSD coil current",
+   "data": 149042,
+   "rows": 9,
+   "cols": 7,
+   "type": "u16",
+   "rowAxis": 149168,
+   "colAxis": 149186,
+   "colUnit": "0.1 K, evenly spaced (code divides by 200)"
+  },
+  {
+   "id": "CoilCurrentClutch",
+   "name": "clutch coil current",
+   "data": 149288,
+   "rows": 9,
+   "cols": 7,
+   "type": "u16",
+   "rowAxis": 149414,
+   "colAxis": 149432,
+   "colUnit": "0.1 K, evenly spaced (code divides by 200)"
+  }
+ ],
+ "scalars": [
+  {
+   "addr": 24624,
+   "size": 1
+  },
+  {
+   "addr": 24644,
+   "size": 2
+  },
+  {
+   "addr": 24646,
+   "size": 2
+  },
+  {
+   "addr": 24652,
+   "size": 2
+  },
+  {
+   "addr": 24654,
+   "size": 2
+  },
+  {
+   "addr": 24660,
+   "size": 2
+  },
+  {
+   "addr": 24682,
+   "size": 2
+  },
+  {
+   "addr": 24684,
+   "size": 2
+  },
+  {
+   "addr": 24686,
+   "size": 1
+  },
+  {
+   "addr": 24688,
+   "size": 2
+  },
+  {
+   "addr": 24690,
+   "size": 2
+  },
+  {
+   "addr": 24692,
+   "size": 1
+  },
+  {
+   "addr": 24694,
+   "size": 2
+  },
+  {
+   "addr": 24696,
+   "size": 2
+  },
+  {
+   "addr": 24698,
+   "size": 2
+  },
+  {
+   "addr": 24700,
+   "size": 2
+  },
+  {
+   "addr": 24704,
+   "size": 2
+  },
+  {
+   "addr": 24724,
+   "size": 1
+  },
+  {
+   "addr": 24725,
+   "size": 1
+  },
+  {
+   "addr": 24774,
+   "size": 2
+  },
+  {
+   "addr": 24776,
+   "size": 2
+  },
+  {
+   "addr": 24778,
+   "size": 2
+  },
+  {
+   "addr": 24780,
+   "size": 2
+  },
+  {
+   "addr": 24782,
+   "size": 2
+  },
+  {
+   "addr": 24784,
+   "size": 1
+  },
+  {
+   "addr": 24786,
+   "size": 2
+  },
+  {
+   "addr": 24788,
+   "size": 2
+  },
+  {
+   "addr": 24790,
+   "size": 2
+  },
+  {
+   "addr": 24792,
+   "size": 2
+  },
+  {
+   "addr": 24794,
+   "size": 2
+  },
+  {
+   "addr": 24796,
+   "size": 2
+  },
+  {
+   "addr": 24798,
+   "size": 2
+  },
+  {
+   "addr": 24800,
+   "size": 2
+  },
+  {
+   "addr": 24802,
+   "size": 2
+  },
+  {
+   "addr": 24804,
+   "size": 2
+  },
+  {
+   "addr": 24806,
+   "size": 2
+  },
+  {
+   "addr": 24808,
+   "size": 2
+  },
+  {
+   "addr": 24810,
+   "size": 2
+  },
+  {
+   "addr": 24812,
+   "size": 2
+  },
+  {
+   "addr": 24926,
+   "size": 2
+  },
+  {
+   "addr": 24928,
+   "size": 2
+  },
+  {
+   "addr": 24930,
+   "size": 2
+  },
+  {
+   "addr": 24932,
+   "size": 2
+  },
+  {
+   "addr": 24934,
+   "size": 2
+  },
+  {
+   "addr": 24970,
+   "size": 2
+  },
+  {
+   "addr": 24972,
+   "size": 2
+  },
+  {
+   "addr": 24974,
+   "size": 1
+  },
+  {
+   "addr": 24975,
+   "size": 1
+  },
+  {
+   "addr": 24976,
+   "size": 1
+  },
+  {
+   "addr": 24978,
+   "size": 2
+  },
+  {
+   "addr": 24980,
+   "size": 2
+  },
+  {
+   "addr": 24982,
+   "size": 2
+  },
+  {
+   "addr": 24984,
+   "size": 2
+  },
+  {
+   "addr": 24986,
+   "size": 2
+  },
+  {
+   "addr": 24988,
+   "size": 1
+  },
+  {
+   "addr": 24989,
+   "size": 1
+  },
+  {
+   "addr": 24990,
+   "size": 2
+  },
+  {
+   "addr": 24992,
+   "size": 2
+  },
+  {
+   "addr": 24994,
+   "size": 2
+  },
+  {
+   "addr": 24996,
+   "size": 2
+  },
+  {
+   "addr": 24998,
+   "size": 2
+  },
+  {
+   "addr": 25000,
+   "size": 2
+  },
+  {
+   "addr": 25002,
+   "size": 2
+  },
+  {
+   "addr": 25004,
+   "size": 2
+  },
+  {
+   "addr": 25006,
+   "size": 2
+  },
+  {
+   "addr": 25008,
+   "size": 2
+  },
+  {
+   "addr": 25010,
+   "size": 1
+  },
+  {
+   "addr": 25012,
+   "size": 2
+  },
+  {
+   "addr": 25014,
+   "size": 1
+  },
+  {
+   "addr": 25016,
+   "size": 2
+  },
+  {
+   "addr": 25018,
+   "size": 2
+  },
+  {
+   "addr": 25020,
+   "size": 2
+  },
+  {
+   "addr": 25046,
+   "size": 2
+  },
+  {
+   "addr": 25052,
+   "size": 2
+  },
+  {
+   "addr": 25054,
+   "size": 2
+  },
+  {
+   "addr": 25056,
+   "size": 2
+  },
+  {
+   "addr": 25058,
+   "size": 2
+  },
+  {
+   "addr": 25060,
+   "size": 1
+  },
+  {
+   "addr": 25062,
+   "size": 2
+  },
+  {
+   "addr": 25064,
+   "size": 2
+  },
+  {
+   "addr": 25066,
+   "size": 2
+  },
+  {
+   "addr": 25068,
+   "size": 2
+  },
+  {
+   "addr": 25070,
+   "size": 2
+  },
+  {
+   "addr": 25072,
+   "size": 2
+  },
+  {
+   "addr": 25074,
+   "size": 2
+  },
+  {
+   "addr": 25076,
+   "size": 2
+  },
+  {
+   "addr": 25078,
+   "size": 2
+  },
+  {
+   "addr": 25152,
+   "size": 2
+  },
+  {
+   "addr": 25154,
+   "size": 2
+  },
+  {
+   "addr": 25156,
+   "size": 2
+  },
+  {
+   "addr": 25158,
+   "size": 2
+  },
+  {
+   "addr": 25160,
+   "size": 2
+  },
+  {
+   "addr": 25162,
+   "size": 2
+  },
+  {
+   "addr": 25164,
+   "size": 2
+  },
+  {
+   "addr": 25166,
+   "size": 1
+  },
+  {
+   "addr": 25167,
+   "size": 1
+  },
+  {
+   "addr": 25168,
+   "size": 2
+  },
+  {
+   "addr": 25170,
+   "size": 2
+  },
+  {
+   "addr": 25172,
+   "size": 1
+  },
+  {
+   "addr": 25174,
+   "size": 2
+  },
+  {
+   "addr": 25176,
+   "size": 2
+  },
+  {
+   "addr": 25178,
+   "size": 2
+  },
+  {
+   "addr": 25180,
+   "size": 2
+  },
+  {
+   "addr": 25182,
+   "size": 2
+  },
+  {
+   "addr": 25184,
+   "size": 1
+  },
+  {
+   "addr": 25185,
+   "size": 1
+  },
+  {
+   "addr": 25186,
+   "size": 1
+  },
+  {
+   "addr": 25187,
+   "size": 1
+  },
+  {
+   "addr": 25188,
+   "size": 1
+  },
+  {
+   "addr": 25190,
+   "size": 2
+  },
+  {
+   "addr": 25210,
+   "size": 1
+  },
+  {
+   "addr": 25212,
+   "size": 2
+  },
+  {
+   "addr": 25214,
+   "size": 2
+  },
+  {
+   "addr": 25216,
+   "size": 1
+  },
+  {
+   "addr": 25217,
+   "size": 1
+  },
+  {
+   "addr": 25218,
+   "size": 1
+  },
+  {
+   "addr": 25220,
+   "size": 2
+  },
+  {
+   "addr": 25222,
+   "size": 1
+  },
+  {
+   "addr": 25224,
+   "size": 2
+  },
+  {
+   "addr": 25226,
+   "size": 2
+  },
+  {
+   "addr": 25228,
+   "size": 2
+  },
+  {
+   "addr": 25230,
+   "size": 2
+  },
+  {
+   "addr": 25232,
+   "size": 2
+  },
+  {
+   "addr": 25234,
+   "size": 2
+  },
+  {
+   "addr": 25236,
+   "size": 2
+  },
+  {
+   "addr": 25238,
+   "size": 2
+  },
+  {
+   "addr": 25240,
+   "size": 2
+  },
+  {
+   "addr": 25242,
+   "size": 2
+  },
+  {
+   "addr": 25244,
+   "size": 2
+  },
+  {
+   "addr": 25246,
+   "size": 1
+  },
+  {
+   "addr": 25248,
+   "size": 2
+  },
+  {
+   "addr": 25250,
+   "size": 2
+  },
+  {
+   "addr": 25252,
+   "size": 2
+  },
+  {
+   "addr": 25254,
+   "size": 2
+  },
+  {
+   "addr": 25256,
+   "size": 1
+  },
+  {
+   "addr": 25258,
+   "size": 2
+  },
+  {
+   "addr": 25260,
+   "size": 2
+  },
+  {
+   "addr": 25262,
+   "size": 1
+  },
+  {
+   "addr": 25263,
+   "size": 1
+  },
+  {
+   "addr": 25264,
+   "size": 1
+  },
+  {
+   "addr": 25265,
+   "size": 1
+  },
+  {
+   "addr": 25328,
+   "size": 2
+  },
+  {
+   "addr": 25330,
+   "size": 2
+  },
+  {
+   "addr": 25332,
+   "size": 2
+  },
+  {
+   "addr": 25334,
+   "size": 2
+  },
+  {
+   "addr": 25336,
+   "size": 2
+  },
+  {
+   "addr": 25338,
+   "size": 2
+  },
+  {
+   "addr": 25340,
+   "size": 1
+  },
+  {
+   "addr": 25341,
+   "size": 1
+  },
+  {
+   "addr": 25342,
+   "size": 2
+  },
+  {
+   "addr": 25344,
+   "size": 2
+  },
+  {
+   "addr": 25346,
+   "size": 1
+  },
+  {
+   "addr": 25347,
+   "size": 1
+  },
+  {
+   "addr": 25348,
+   "size": 1
+  },
+  {
+   "addr": 25349,
+   "size": 1
+  },
+  {
+   "addr": 25350,
+   "size": 1
+  },
+  {
+   "addr": 25351,
+   "size": 1
+  },
+  {
+   "addr": 25352,
+   "size": 2
+  },
+  {
+   "addr": 25354,
+   "size": 2
+  },
+  {
+   "addr": 25356,
+   "size": 2
+  },
+  {
+   "addr": 25358,
+   "size": 2
+  },
+  {
+   "addr": 25360,
+   "size": 1
+  },
+  {
+   "addr": 25362,
+   "size": 2
+  },
+  {
+   "addr": 25364,
+   "size": 2
+  },
+  {
+   "addr": 25366,
+   "size": 1
+  },
+  {
+   "addr": 25370,
+   "size": 2
+  },
+  {
+   "addr": 25372,
+   "size": 2
+  },
+  {
+   "addr": 25374,
+   "size": 2
+  },
+  {
+   "addr": 25376,
+   "size": 2
+  },
+  {
+   "addr": 25442,
+   "size": 1
+  },
+  {
+   "addr": 25444,
+   "size": 2
+  },
+  {
+   "addr": 25446,
+   "size": 1
+  },
+  {
+   "addr": 25448,
+   "size": 2
+  },
+  {
+   "addr": 25450,
+   "size": 2
+  },
+  {
+   "addr": 25452,
+   "size": 2
+  },
+  {
+   "addr": 25454,
+   "size": 1
+  },
+  {
+   "addr": 25456,
+   "size": 2
+  },
+  {
+   "addr": 25458,
+   "size": 1
+  },
+  {
+   "addr": 25460,
+   "size": 2
+  },
+  {
+   "addr": 25462,
+   "size": 2
+  },
+  {
+   "addr": 25464,
+   "size": 2
+  },
+  {
+   "addr": 25466,
+   "size": 2
+  },
+  {
+   "addr": 25468,
+   "size": 2
+  },
+  {
+   "addr": 25492,
+   "size": 2
+  },
+  {
+   "addr": 25494,
+   "size": 2
+  },
+  {
+   "addr": 25496,
+   "size": 2
+  },
+  {
+   "addr": 25498,
+   "size": 2
+  },
+  {
+   "addr": 25500,
+   "size": 2
+  },
+  {
+   "addr": 25502,
+   "size": 2
+  },
+  {
+   "addr": 25504,
+   "size": 2
+  },
+  {
+   "addr": 25506,
+   "size": 2
+  },
+  {
+   "addr": 25508,
+   "size": 2
+  },
+  {
+   "addr": 25510,
+   "size": 2
+  },
+  {
+   "addr": 25512,
+   "size": 2
+  },
+  {
+   "addr": 25514,
+   "size": 2
+  },
+  {
+   "addr": 25516,
+   "size": 2
+  },
+  {
+   "addr": 25518,
+   "size": 2
+  },
+  {
+   "addr": 25520,
+   "size": 2
+  },
+  {
+   "addr": 25522,
+   "size": 2
+  },
+  {
+   "addr": 25524,
+   "size": 1
+  },
+  {
+   "addr": 25525,
+   "size": 1
+  },
+  {
+   "addr": 25526,
+   "size": 2
+  },
+  {
+   "addr": 25528,
+   "size": 2
+  },
+  {
+   "addr": 25530,
+   "size": 2
+  },
+  {
+   "addr": 25532,
+   "size": 1
+  },
+  {
+   "addr": 25534,
+   "size": 2
+  },
+  {
+   "addr": 25536,
+   "size": 2
+  },
+  {
+   "addr": 25538,
+   "size": 2
+  },
+  {
+   "addr": 25540,
+   "size": 2
+  },
+  {
+   "addr": 25542,
+   "size": 2
+  },
+  {
+   "addr": 25544,
+   "size": 2
+  },
+  {
+   "addr": 25546,
+   "size": 2
+  },
+  {
+   "addr": 25548,
+   "size": 2
+  },
+  {
+   "addr": 25550,
+   "size": 2
+  },
+  {
+   "addr": 25552,
+   "size": 2
+  },
+  {
+   "addr": 25554,
+   "size": 2
+  },
+  {
+   "addr": 25556,
+   "size": 2
+  },
+  {
+   "addr": 25558,
+   "size": 2
+  },
+  {
+   "addr": 25560,
+   "size": 2
+  },
+  {
+   "addr": 25562,
+   "size": 2
+  },
+  {
+   "addr": 25564,
+   "size": 2
+  },
+  {
+   "addr": 25566,
+   "size": 2
+  },
+  {
+   "addr": 25568,
+   "size": 2
+  },
+  {
+   "addr": 25570,
+   "size": 2
+  },
+  {
+   "addr": 25572,
+   "size": 2
+  },
+  {
+   "addr": 25574,
+   "size": 2
+  },
+  {
+   "addr": 25576,
+   "size": 2
+  }
+ ],
+ "variantScalars": [
+  {
+   "addr": 25578,
+   "size": 2
+  },
+  {
+   "addr": 25582,
+   "size": 2
+  },
+  {
+   "addr": 25590,
+   "size": 2
+  },
+  {
+   "addr": 25598,
+   "size": 2
+  },
+  {
+   "addr": 25634,
+   "size": 2
+  },
+  {
+   "addr": 25638,
+   "size": 2
+  },
+  {
+   "addr": 25654,
+   "size": 2
+  },
+  {
+   "addr": 25662,
+   "size": 1
+  },
+  {
+   "addr": 25664,
+   "size": 2
+  },
+  {
+   "addr": 25668,
+   "size": 2
+  },
+  {
+   "addr": 25692,
+   "size": 2
+  },
+  {
+   "addr": 25696,
+   "size": 2
+  },
+  {
+   "addr": 25700,
+   "size": 2
+  },
+  {
+   "addr": 25704,
+   "size": 2
+  },
+  {
+   "addr": 25708,
+   "size": 1
+  },
+  {
+   "addr": 25710,
+   "size": 2
+  },
+  {
+   "addr": 25714,
+   "size": 2
+  },
+  {
+   "addr": 25722,
+   "size": 2
+  },
+  {
+   "addr": 25730,
+   "size": 1
+  },
+  {
+   "addr": 25732,
+   "size": 2
+  },
+  {
+   "addr": 25736,
+   "size": 1
+  },
+  {
+   "addr": 25738,
+   "size": 1
+  },
+  {
+   "addr": 25740,
+   "size": 2
+  },
+  {
+   "addr": 25744,
+   "size": 2
+  },
+  {
+   "addr": 25748,
+   "size": 2
+  },
+  {
+   "addr": 25752,
+   "size": 2
+  },
+  {
+   "addr": 25756,
+   "size": 1
+  },
+  {
+   "addr": 25758,
+   "size": 2
+  },
+  {
+   "addr": 25766,
+   "size": 2
+  },
+  {
+   "addr": 25770,
+   "size": 2
+  },
+  {
+   "addr": 25774,
+   "size": 2
+  },
+  {
+   "addr": 25778,
+   "size": 2
+  },
+  {
+   "addr": 25782,
+   "size": 2
+  },
+  {
+   "addr": 25794,
+   "size": 2
+  },
+  {
+   "addr": 25818,
+   "size": 2
+  },
+  {
+   "addr": 25834,
+   "size": 2
+  },
+  {
+   "addr": 25838,
+   "size": 2
+  },
+  {
+   "addr": 25842,
+   "size": 2
+  },
+  {
+   "addr": 25846,
+   "size": 2
+  },
+  {
+   "addr": 25850,
+   "size": 2
+  },
+  {
+   "addr": 25854,
+   "size": 2
+  },
+  {
+   "addr": 25862,
+   "size": 2
+  },
+  {
+   "addr": 25866,
+   "size": 2
+  },
+  {
+   "addr": 25870,
+   "size": 2
+  },
+  {
+   "addr": 25878,
+   "size": 2
+  },
+  {
+   "addr": 25882,
+   "size": 2
+  },
+  {
+   "addr": 25886,
+   "size": 2
+  },
+  {
+   "addr": 25890,
+   "size": 2
+  },
+  {
+   "addr": 25894,
+   "size": 2
+  },
+  {
+   "addr": 25898,
+   "size": 2
+  },
+  {
+   "addr": 25902,
+   "size": 2
+  },
+  {
+   "addr": 25914,
+   "size": 2
+  },
+  {
+   "addr": 25918,
+   "size": 1
+  },
+  {
+   "addr": 25920,
+   "size": 2
+  },
+  {
+   "addr": 25924,
+   "size": 2
+  },
+  {
+   "addr": 25932,
+   "size": 2
+  },
+  {
+   "addr": 25936,
+   "size": 2
+  },
+  {
+   "addr": 25940,
+   "size": 2
+  },
+  {
+   "addr": 25948,
+   "size": 2
+  },
+  {
+   "addr": 25952,
+   "size": 1
+  },
+  {
+   "addr": 25954,
+   "size": 2
+  },
+  {
+   "addr": 25958,
+   "size": 2
+  },
+  {
+   "addr": 25962,
+   "size": 2
+  },
+  {
+   "addr": 25966,
+   "size": 1
+  },
+  {
+   "addr": 25968,
+   "size": 2
+  },
+  {
+   "addr": 25972,
+   "size": 2
+  },
+  {
+   "addr": 25976,
+   "size": 2
+  },
+  {
+   "addr": 25980,
+   "size": 2
+  },
+  {
+   "addr": 25984,
+   "size": 2
+  },
+  {
+   "addr": 25988,
+   "size": 2
+  },
+  {
+   "addr": 25992,
+   "size": 2
+  },
+  {
+   "addr": 25996,
+   "size": 2
+  },
+  {
+   "addr": 26000,
+   "size": 1
+  },
+  {
+   "addr": 26002,
+   "size": 2
+  },
+  {
+   "addr": 26006,
+   "size": 2
+  },
+  {
+   "addr": 26010,
+   "size": 2
+  },
+  {
+   "addr": 26014,
+   "size": 2
+  },
+  {
+   "addr": 26018,
+   "size": 2
+  },
+  {
+   "addr": 26022,
+   "size": 2
+  },
+  {
+   "addr": 26030,
+   "size": 2
+  },
+  {
+   "addr": 26034,
+   "size": 2
+  },
+  {
+   "addr": 26038,
+   "size": 2
+  },
+  {
+   "addr": 26042,
+   "size": 2
+  },
+  {
+   "addr": 26046,
+   "size": 2
+  },
+  {
+   "addr": 26054,
+   "size": 2
+  },
+  {
+   "addr": 26062,
+   "size": 2
+  },
+  {
+   "addr": 26066,
+   "size": 2
+  },
+  {
+   "addr": 26074,
+   "size": 2
+  },
+  {
+   "addr": 26078,
+   "size": 2
+  },
+  {
+   "addr": 26082,
+   "size": 2
+  }
+ ]
+}

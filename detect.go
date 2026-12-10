@@ -15,6 +15,7 @@ var ecuMAP = map[ECUType]func(data []byte) error{
 	ECU_T7:   IsTrionic7File,
 	ECU_T8:   IsTrionic8File,
 	ECU_AW55: IsAW55File,
+	ECU_RDCM: IsRDCMFile,
 }
 
 func DetectType(data []byte) (ECUType, error) {

@@ -9,6 +9,7 @@ const (
 	ECU_T8                     // T8
 	ECU_ME96                   // ME96 (not supported yet
 	ECU_AW55                   // Aisin AW55-50 TCM (SH7058)
+	ECU_RDCM                   // XWD rear drive control module (ST10F27x)
 )
 
 func (e ECUType) String() string {
@@ -23,6 +24,8 @@ func (e ECUType) String() string {
 		return "ME9.6"
 	case ECU_AW55:
 		return "AW55"
+	case ECU_RDCM:
+		return "RDCM"
 	case ECU_UNKNOWN:
 		fallthrough
 	default:
@@ -42,6 +45,8 @@ func ECUTypeFromString(s string) ECUType {
 		return ECU_ME96
 	case "AW55":
 		return ECU_AW55
+	case "RDCM":
+		return ECU_RDCM
 	default:
 		return ECU_UNKNOWN
 	}

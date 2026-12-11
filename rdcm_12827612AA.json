@@ -176,7 +176,7 @@
    "nameSource": "gregrolka"
   },
   {
-   "name": "ELSDRefCal.StabReqMaxTurn",
+   "name": "ELSDRefCal.StabReqMaxTyreDiff",
    "desc": 25208,
    "axis": 25200,
    "data": 25192,
@@ -185,7 +185,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T6278: max of the stability request 0xF19A0, request units",
-   "input": "|0xF1904 x VehRefSpeed / 2048| (FUN_043a9c",
+   "input": "|learned rear tyre L/R correction 0xF1904 x VehRefSpeed / 2048|: the rear L/R speed difference a tyre size mismatch gives at this speed, raw",
    "nameSource": "hand: read FUN_043a9c; 0xF1904 from FUN_0442ca (CtrlDBVehicle), product looks yaw rate like"
   },
   {
@@ -228,7 +228,7 @@
    "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
   },
   {
-   "name": "",
+   "name": "ELSDVehCal.BankAngleSqrt",
    "desc": 25406,
    "axis": 25392,
    "data": 25378,
@@ -236,12 +236,12 @@
    "rows": 1,
    "axisType": "u16",
    "dataType": "u16",
-   "description": "CtrlDBVehicle: bicycle model f(speed squared?)",
-   "input": "speed squared?",
+   "description": "T633E: square root, about sqrt, raw",
+   "input": "|discriminant| of the bank angle quadratic, raw",
    "nameSource": "axis up to 40000; FUN_043b76 (LatAccel, VehRefSpeed, YawRate); guess"
   },
   {
-   "name": "",
+   "name": "ELSDVehCal.BankAngleAcos",
    "desc": 25440,
    "axis": 25424,
    "data": 25408,
@@ -249,12 +249,12 @@
    "rows": 1,
    "axisType": "u16",
    "dataType": "u16",
-   "description": "CtrlDBVehicle: arccos table (cos x 256 to angle)",
-   "input": "",
+   "description": "T6360: angle in rad, Q14",
+   "input": "|cos| of the bank angle x 256, raw",
    "nameSource": "axis 256..128 is cos x 256; FUN_043b76 (bicycle model inputs LatAccel, VehRefSpeed, YawRate)"
   },
   {
-   "name": "",
+   "name": "ELSDVehCal.TyreUnlearnedTrqReqMax",
    "desc": 25490,
    "axis": 25480,
    "data": 25470,
@@ -262,12 +262,12 @@
    "rows": 1,
    "axisType": "u16",
    "dataType": "u16",
-   "description": "CtrlDBVehicle: f(VehRefSpeed)",
-   "input": "VehRefSpeed",
+   "description": "T6392: cap on the eLSD drive torque request 0xE7FE while the rear tyre L/R learning has not converged, request units",
+   "input": "VehRefSpeed, raw",
    "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
   },
   {
-   "name": "",
+   "name": "InputCal.PedalDrvTrqFloor",
    "desc": 28770,
    "axis": 26086,
    "data": 27426,
@@ -275,8 +275,8 @@
    "rows": 2,
    "axisType": "u16",
    "dataType": "s16",
-   "description": "CtrlInput: pedal to driver torque factor",
-   "input": "",
+   "description": "T7062: fraction of EngineTorqueMax, Q10",
+   "input": "accelerator pedal AccPedalPos, 0.5 %/unit",
    "nameSource": "trace + gregrolka"
   },
   {
@@ -835,7 +835,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T70B8: Q12 share of the prop torque put on the clutch",
-   "input": "VehAccel, raw",
+   "input": "VehAccel: acceleration the drive torque gives, / ratio / vehicle mass, raw",
    "nameSource": "trace (gregrolka: engine torque actual)"
   },
   {
@@ -1112,7 +1112,7 @@
    "nameSource": "hand: slice in FUN_03c818"
   },
   {
-   "name": "",
+   "name": "ELSDVehCal.TurnLRDiffTol",
    "desc": 28900,
    "axis": 27286,
    "data": 28630,
@@ -1120,12 +1120,12 @@
    "rows": 2,
    "axisType": "u16",
    "dataType": "u16",
-   "description": "CtrlDBVehicle: f(VehRefSpeed)",
-   "input": "VehRefSpeed",
+   "description": "T70E4: allowed deviation of TurnSignal from the L/R difference expected from the yaw / steering signal, raw speed units",
+   "input": "VehRefSpeed, raw",
    "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
   },
   {
-   "name": "",
+   "name": "VehCal.SteerAngleMap",
    "desc": 28902,
    "axis": 27310,
    "data": 28654,
@@ -1133,12 +1133,12 @@
    "rows": 2,
    "axisType": "u16",
    "dataType": "s16",
-   "description": "CtrlVehicle: time constant to filter coefficient (x = cal 0x61A6 at one call)",
-   "input": "",
+   "description": "T70E6: steer angle used by the vehicle model, same scale: progressive steering gear",
+   "input": "|steering angle| 0xE77C, raw",
    "nameSource": "hand: read FUN_0400c6; axis 190..9541 / data falls like a coefficient"
   },
   {
-   "name": "",
+   "name": "VehCal.RoadLoadTrq",
    "desc": 28904,
    "axis": 27346,
    "data": 28690,
@@ -1146,12 +1146,12 @@
    "rows": 2,
    "axisType": "u16",
    "dataType": "s16",
-   "description": "CtrlDBVehicle/CtrlVehicle: f(VehRefSpeed)",
-   "input": "VehRefSpeed",
+   "description": "T70E8: driving resistance torque subtracted from the prop shaft torque, raw torque units",
+   "input": "VehRefSpeed, raw",
    "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
   },
   {
-   "name": "",
+   "name": "VehCal.TyreAdaptDiffOffset",
    "desc": 28906,
    "axis": 27370,
    "data": 28714,
@@ -1159,12 +1159,12 @@
    "rows": 2,
    "axisType": "u16",
    "dataType": "s16",
-   "description": "CtrlVehicle: f(VehRefSpeed)",
-   "input": "VehRefSpeed",
+   "description": "T70EA: expected front minus rear speed difference subtracted before normalising, raw wheel speed units",
+   "input": "VehRefSpeed, raw",
    "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
   },
   {
-   "name": "",
+   "name": "VehCal.TyreAdaptGainRearTrq",
    "desc": 28908,
    "axis": 27386,
    "data": 28730,
@@ -1172,12 +1172,12 @@
    "rows": 2,
    "axisType": "u16",
    "dataType": "u16",
-   "description": "CtrlVehicle: f(|0xF1A80|)",
-   "input": "|0xF1A80|",
+   "description": "T70EC: adaptation gain Q14",
+   "input": "|mean rear torque| 0xF1A80 = mean 0xE7C0 * C651A / 16384, prop torque units",
    "nameSource": "hand: slice in FUN_0488d0"
   },
   {
-   "name": "",
+   "name": "VehCal.TyreAdaptGainSlip",
    "desc": 28910,
    "axis": 27406,
    "data": 28750,
@@ -1185,8 +1185,8 @@
    "rows": 2,
    "axisType": "u16",
    "dataType": "u16",
-   "description": "CtrlVehicle: f(|local value in FUN_0488d0|)",
-   "input": "|local value in FUN_0488d0|",
+   "description": "T70EE: adaptation gain Q14",
+   "input": "|mean clutch slip 0xF186C| over the window, raw",
    "nameSource": "hand: slice in FUN_0488d0, not read further"
   }
  ],
@@ -1217,39 +1217,57 @@
  "scalars": [
   {
    "addr": 24624,
-   "size": 1
+   "size": 1,
+   "name": "InputCal.C6030",
+   "description": "C6030: default for interface byte 0xE788, replaced by the value of a 0x1A / 0x66 test command received through FUN_033bf8 when one is active"
   },
   {
    "addr": 24644,
-   "size": 2
+   "size": 2,
+   "name": "InputCal.WheelSpdScaleNum",
+   "description": "C6044: wheel speed scaling numerator: WheelSpeedXX = / C6046"
   },
   {
    "addr": 24646,
-   "size": 2
+   "size": 2,
+   "name": "InputCal.WheelSpdScaleDen",
+   "description": "C6046: wheel speed scaling denominator, see C6044"
   },
   {
    "addr": 24652,
-   "size": 2
+   "size": 2,
+   "name": "InputCal.YawRateScaleNum",
+   "description": "C604C: numerator of the yaw rate scaling: if_E7BA = / C604E"
   },
   {
    "addr": 24654,
-   "size": 2
+   "size": 2,
+   "name": "InputCal.YawRateScaleDen",
+   "description": "C604E: denominator of the yaw rate scaling, see C604C"
   },
   {
    "addr": 24660,
-   "size": 2
+   "size": 2,
+   "name": "InputCal.PiQ13",
+   "description": "C6054: pi in Q13, the radian conversion: EngineSpeed = 0x110 raw * 2 * C6054 / 0x7800 = rad/s * 64"
   },
   {
    "addr": 24682,
-   "size": 2
+   "size": 2,
+   "name": "InputCal.EngTrqMaxDefault",
+   "description": "C606A: EngineTorqueMax used at init and while 0x120 max torque is invalid"
   },
   {
    "addr": 24684,
-   "size": 2
+   "size": 2,
+   "name": "InputCal.EngTrqOffset",
+   "description": "C606C: offset subtracted from the raw 12-bit 0x120 torques: 800 raw"
   },
   {
    "addr": 24686,
-   "size": 1
+   "size": 1,
+   "name": "DiagCal.BrakeSwSubstThresh",
+   "description": "C606E: threshold on 0x140 byte 7 (brake system, likely brake pressure"
   },
   {
    "addr": 24688,
@@ -1433,139 +1451,207 @@
   },
   {
    "addr": 24926,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.ActTrqSubstFac",
+   "description": "C615E: Q12 factor: substitute actual engine torque = driver requested torque x factor / 4096 while the actual torque signal is faulty"
   },
   {
    "addr": 24928,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.WheelSpdFLSubst",
+   "description": "C6160: substitute front left wheel speed used when all four wheel speeds are faulty, raw wheel speed"
   },
   {
    "addr": 24930,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.WheelSpdFRSubst",
+   "description": "C6162: substitute front right wheel speed when all four wheel speeds are faulty, raw wheel speed"
   },
   {
    "addr": 24932,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.WheelSpdRLSubst",
+   "description": "C6164: substitute rear left wheel speed when all four wheel speeds are faulty, raw wheel speed"
   },
   {
    "addr": 24934,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.WheelSpdRRSubst",
+   "description": "C6166: substitute rear right wheel speed when all four wheel speeds are faulty, raw wheel speed"
   },
   {
    "addr": 24970,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.StandstillSpdMax",
+   "description": "C618A: wheel speed at or below which the car counts as standing still for sensor offset learning: yaw rate offset learns only with all four wheels at or below it, learned yaw / steering / lateral acceleration offsets are written to non-volatile memory only then"
   },
   {
    "addr": 24972,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.YawOffSampleDevMax",
+   "description": "C618C: yaw rate offset learning: a sample further than this from the first sample of the run restarts the averaging"
   },
   {
    "addr": 24974,
-   "size": 1
+   "size": 1,
+   "name": "DiagCal.YawOffInitLearnCnt",
+   "description": "C618E: yaw rate offset learning: number of completed learns after which the slow settings replace the initial ones"
   },
   {
    "addr": 24975,
-   "size": 1
+   "size": 1,
+   "name": "DiagCal.YawOffSamplesInit",
+   "description": "C618F: yaw rate offset learning: samples averaged per learn for the first learns"
   },
   {
    "addr": 24976,
-   "size": 1
+   "size": 1,
+   "name": "DiagCal.YawOffSamplesSlow",
+   "description": "C6190: yaw rate offset learning: samples averaged per learn once more than C618E learns are done"
   },
   {
    "addr": 24978,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.YawOffStepInit",
+   "description": "C6192: yaw rate offset learning: max offset change per learn for learns 2..C618E+1, yaw rate raw"
   },
   {
    "addr": 24980,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.YawOffStepSlow",
+   "description": "C6194: yaw rate offset learning: max offset change per learn once more than C618E learns are done, yaw rate raw"
   },
   {
    "addr": 24982,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.YawOffMax",
+   "description": "C6196: yaw rate offset limit"
   },
   {
    "addr": 24984,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.YawOffStoreDiff",
+   "description": "C6198: yaw rate offset learning: minimum change against the stored offset before it is written to non-volatile memory, yaw rate raw"
   },
   {
    "addr": 24986,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.SteerOffSpdMin",
+   "description": "C619A: steering angle offset learning runs only above this rear left wheel speed"
   },
   {
    "addr": 24988,
-   "size": 1
+   "size": 1,
+   "name": "DiagCal.SteerOffSamples",
+   "description": "C619C: steering angle offset learning: consecutive straight-driving samples per learn"
   },
   {
    "addr": 24989,
-   "size": 1
+   "size": 1,
+   "name": "DiagCal.SteerOffInitLearnCnt",
+   "description": "C619D: steering angle offset learning: number of completed learns after which the tighter straight-driving limit C61A2 and the small step C61AA replace C61A0 / C61A8"
   },
   {
    "addr": 24990,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.SteerOffSampleDevMax",
+   "description": "C619E: steering angle offset learning: max deviation of the steering angle from the first sample of the run, raw"
   },
   {
    "addr": 24992,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.SteerOffLatAccelMaxI",
+   "description": "C61A0: steering angle offset learning, first learns: max abs, raw"
   },
   {
    "addr": 24994,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.SteerOffLatAccelMaxS",
+   "description": "C61A2: steering angle offset learning after C619D learns: max abs, raw"
   },
   {
    "addr": 24996,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.SteerOffStoreDiff",
+   "description": "C61A4: steering angle offset: minimum change against the stored offset before it is written to non-volatile memory, raw"
   },
   {
    "addr": 24998,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.SteerOffSlopeX",
+   "description": "C61A6: steering angle offset estimate: x point at which the slope of curve T70E6 is taken, inverse slope = /"
   },
   {
    "addr": 25000,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.SteerOffStepInit",
+   "description": "C61A8: steering angle offset learning: max offset change per learn for learns 2..C619D, raw"
   },
   {
    "addr": 25002,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.SteerOffStepSlow",
+   "description": "C61AA: steering angle offset learning: max offset change per learn after C619D learns, raw"
   },
   {
    "addr": 25004,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.SteerOffMax",
+   "description": "C61AC: steering angle offset limit"
   },
   {
    "addr": 25006,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.LatAccelOffExpMax",
+   "description": "C61AE: lateral acceleration offset learning: max abs at the start of a run, raw"
   },
   {
    "addr": 25008,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.LatAccelOffSampleDev",
+   "description": "C61B0: lateral acceleration offset learning: max change of the expected lateral acceleration from the first sample of the run, raw"
   },
   {
    "addr": 25010,
-   "size": 1
+   "size": 1,
+   "name": "DiagCal.LatAccelOffSamples",
+   "description": "C61B2: lateral acceleration offset learning: samples per learn"
   },
   {
    "addr": 25012,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.LatAccelOffMax",
+   "description": "C61B4: lateral acceleration offset limit"
   },
   {
    "addr": 25014,
-   "size": 1
+   "size": 1,
+   "name": "DiagCal.LatAccelOffInitLearn",
+   "description": "C61B6: lateral acceleration offset learning: number of completed learns after which the small step C61BA replaces C61B8"
   },
   {
    "addr": 25016,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.LatAccelOffStepInit",
+   "description": "C61B8: lateral acceleration offset learning: max offset change per learn for learns 2..C61B6, raw"
   },
   {
    "addr": 25018,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.LatAccelOffStepSlow",
+   "description": "C61BA: lateral acceleration offset learning: max offset change per learn after C61B6 learns, raw"
   },
   {
    "addr": 25020,
-   "size": 2
+   "size": 2,
+   "name": "DiagCal.LatAccelOffStoreDiff",
+   "description": "C61BC: lateral acceleration offset: minimum change against the stored offset before it is written to non-volatile memory, raw"
   },
   {
    "addr": 25046,
-   "size": 2
+   "size": 2,
+   "name": "MiscCal.NvStoreIntervalInit",
+   "description": "C61D6: initial number of 10 ms cycles between non-volatile writes of an adapted value"
   },
   {
    "addr": 25052,
@@ -1575,7 +1661,9 @@
   },
   {
    "addr": 25054,
-   "size": 2
+   "size": 2,
+   "name": "ClutchRefCal.St6HoldWeight",
+   "description": "C61DE: weight W of the VehState 6 request filter out = * W /"
   },
   {
    "addr": 25056,
@@ -1975,7 +2063,9 @@
   },
   {
    "addr": 25328,
-   "size": 2
+   "size": 2,
+   "name": "ClutchRefCal.InhibitBlendTime",
+   "description": "C62F0: length in cycles of the blend between factor 1.0 and T62EE on the clutch request when estimator flag 0xF1858 changes"
   },
   {
    "addr": 25330,
@@ -2117,251 +2207,375 @@
   },
   {
    "addr": 25370,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.BankAngleRateSpdFac",
+   "description": "C631A: max change per cycle of the bank angle estimate 0xF1912 as a factor on speed: step = C631A x VehRefSpeed / 5000 (Q14 rad"
   },
   {
    "addr": 25372,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.BankLatAccelDevMax",
+   "description": "C631C: max |LatAccel - ObserverStateA| for the bank angle estimate to update"
   },
   {
    "addr": 25374,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.BankAngleThreshOn",
+   "description": "C631E: bank angle estimate above which the bank flag 0xF1914 / 0xF190A sets"
   },
   {
    "addr": 25376,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.BankAngleThreshOff",
+   "description": "C6320: bank angle estimate below which the bank flag clears again"
   },
   {
    "addr": 25442,
-   "size": 1
+   "size": 1,
+   "name": "ELSDVehCal.TyreCorrDisable",
+   "description": "C6362: byte, 0 here: non-zero stops using the learned rear tyre correction, removes the drive torque request cap and stops the mismatch detection counter"
   },
   {
    "addr": 25444,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.TyreLearnSpdMin",
+   "description": "C6364: VehRefSpeed above which the rear L/R tyre size learning runs"
   },
   {
    "addr": 25446,
-   "size": 1
+   "size": 1,
+   "name": "ELSDVehCal.TyreLearnSettleTime",
+   "description": "C6366: cycles the learning conditions must hold before samples are taken"
   },
   {
    "addr": 25448,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.TyreLearnBlockDist",
+   "description": "C6368: length of one learning block as the sum of VehRefSpeed per cycle / 512, i.e. a distance"
   },
   {
    "addr": 25450,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.TyreLearnTrqMax",
+   "description": "C636A: eLSD torque below which the rear tyre learning runs: the coupling must be open so the rear wheels turn freely"
   },
   {
    "addr": 25452,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.MismatchTrqMargin",
+   "description": "C636C: margin by which eLSD torque / 16 must exceed the rear drive torque 0xF18CC for the tyre mismatch detection to count"
   },
   {
    "addr": 25454,
-   "size": 1
+   "size": 1,
+   "name": "ELSDVehCal.MismatchTime",
+   "description": "C636E: cycles of slip control with eLSD torque well above the rear drive torque before a tyre mismatch is assumed: sets the slip control inhibit 0xF18E6 and restarts fast learning"
   },
   {
    "addr": 25456,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.TyreCorrMax",
+   "description": "C6370: |learned rear L/R tyre correction 0xF1934| above which the eLSD drive torque request is blocked"
   },
   {
    "addr": 25458,
-   "size": 1
+   "size": 1,
+   "name": "ELSDVehCal.TyreLearnFastSteps",
+   "description": "C6372: number of fast learning steps before the slow mode"
   },
   {
    "addr": 25460,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.TyreLearnFastSpreadMax",
+   "description": "C6374: fast mode: max spread of the rear L/R residual within a block for the block to count, raw speed units"
   },
   {
    "addr": 25462,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.TyreLearnFastDevMax",
+   "description": "C6376: fast mode: max change of the block mean residual from the previous block for the block to count, raw speed units"
   },
   {
    "addr": 25464,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.TyreLearnSlowSpreadMax",
+   "description": "C6378: slow mode: max spread of the rear L/R residual within a block, raw speed units"
   },
   {
    "addr": 25466,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.TyreLearnSlowDevMax",
+   "description": "C637A: slow mode: max change of the block mean residual from the previous block, raw speed units"
   },
   {
    "addr": 25468,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.TyreLearnConvMax",
+   "description": "C637C: |block mean residual| below which the tyre learning counts as converged, raw speed units"
   },
   {
    "addr": 25492,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.TyreCorrSaveStep",
+   "description": "C6394: change of the learned tyre correction from the stored value needed before it is stored again"
   },
   {
    "addr": 25494,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.TyreCorrSaveMax",
+   "description": "C6396: clamp of the stored tyre correction, +/- 471 Q11"
   },
   {
    "addr": 25496,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.DriveTrqFac",
+   "description": "C6398: factor on prop shaft torque minus road load giving the drive torque estimate 0xF18F6 that schedules the eLSD drive torque request, Q14"
   },
   {
    "addr": 25498,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.RearDriveTrqFac",
+   "description": "C639A: factor on |PropTorqueAct| for the rear drive torque 0xF18CC, Q14"
   },
   {
    "addr": 25500,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.LatAccelFiltB0",
+   "description": "C639C: LatAccelFilt first order lowpass, coefficient b0 in Q12"
   },
   {
    "addr": 25502,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.LatAccelFiltB1",
+   "description": "C639E: LatAccelFilt first order lowpass, coefficient b1 on the previous input, Q12"
   },
   {
    "addr": 25504,
-   "size": 2
+   "size": 2,
+   "name": "ELSDVehCal.LatAccelFiltA1",
+   "description": "C63A0: LatAccelFilt first order lowpass, feedback coefficient a1, Q12 signed"
   },
   {
    "addr": 25506,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.ModelTimeStep",
+   "description": "C63A2: integration time step of the vehicle model, Q15 seconds"
   },
   {
    "addr": 25508,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.BrakeThrottleSpdMax",
+   "description": "C63A4: VehRefSpeed up to which pressing the brake with AccPedalPos >= per-variant C652A does not give the braking state 1"
   },
   {
    "addr": 25510,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.St4EnterPedalMax",
+   "description": "C63A6: AccPedalPos below which state 4 can be entered"
   },
   {
    "addr": 25512,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.LaunchPedalMin",
+   "description": "C63A8: AccPedalPos at or above which the launch flag is set and held"
   },
   {
    "addr": 25514,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.LaunchSpdMax",
+   "description": "C63AA: VehRefSpeed below which the launch flag can be set"
   },
   {
    "addr": 25516,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.AdaptTermDefault",
+   "description": "C63AC: start value of the non-volatile learned estimator term 0xF1A70 / 0xF1A72 when no stored value exists"
   },
   {
    "addr": 25518,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.TyreAdaptCreepCount",
+   "description": "C63AE: threshold of the accumulated gain/64 per direction after which the adapted value creeps one extra count"
   },
   {
    "addr": 25520,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.TyreAdaptDeadband",
+   "description": "C63B0: deadband between target and adapted value before the proportional step is applied"
   },
   {
    "addr": 25522,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.TyreAdaptPlausMax",
+   "description": "C63B2: max |adapted front/rear mismatch| once C63B4 runs are done"
   },
   {
    "addr": 25524,
-   "size": 1
+   "size": 1,
+   "name": "VehCal.TyreAdaptPlausRuns",
+   "description": "C63B4: adaptation runs before the C63B2 plausibility limit is checked"
   },
   {
    "addr": 25525,
-   "size": 1
+   "size": 1,
+   "name": "VehCal.TyreAdaptEarlyRuns",
+   "description": "C63B5: number of adaptation runs during which the low force condition alone allows an adaptation step"
   },
   {
    "addr": 25526,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.TyreAdaptStoreDelta",
+   "description": "C63B6: minimum change of the adapted mismatch against the stored value before it is written to non-volatile memory"
   },
   {
    "addr": 25528,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.TyreAdaptStoreLim",
+   "description": "C63B8: limit of the stored adapted mismatch"
   },
   {
    "addr": 25530,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.TyreAdaptMuMax",
+   "description": "C63BA: max axle force / axle load for the early adaptation runs: both below it lets FUN_0488d0 run before the steady count is complete"
   },
   {
    "addr": 25532,
-   "size": 1
+   "size": 1,
+   "name": "VehCal.TyreAdaptOutDisable",
+   "description": "C63BC: switch: nonzero forces the adapted front/rear mismatch output if_F1860 to 0"
   },
   {
    "addr": 25534,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.CurvBlendDecay",
+   "description": "C63BE: decay factor Q14 of the weight that blends steering based and wheel based curvature"
   },
   {
    "addr": 25536,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.CurvBlendStep",
+   "description": "C63C0: minimum step per cycle of the steering / wheel curvature blend weight, see C63BE"
   },
   {
    "addr": 25538,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.WheelFiltA1",
+   "description": "C63C2: wheel speed filter, feedback coefficient on y[-1], Q14"
   },
   {
    "addr": 25540,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.WheelFiltA2",
+   "description": "C63C4: wheel speed filter, feedback coefficient on y[-2], Q14"
   },
   {
    "addr": 25542,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.WheelFiltB0",
+   "description": "C63C6: wheel speed filter, input coefficient b0, Q14"
   },
   {
    "addr": 25544,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.WheelFiltB1",
+   "description": "C63C8: wheel speed filter, input coefficient b1, Q14"
   },
   {
    "addr": 25546,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.WheelFiltB2",
+   "description": "C63CA: wheel speed filter, input coefficient b2, Q14"
   },
   {
    "addr": 25548,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.WheelFiltInGain",
+   "description": "C63CC: wheel speed filter input scale, Q15"
   },
   {
    "addr": 25550,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.WheelFiltResetSpd",
+   "description": "C63CE: raw wheel speed above which that wheel's speed filter is re-initialised to the current value"
   },
   {
    "addr": 25552,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.AccelFiltW0",
+   "description": "C63D0: FIR weight of the newest speed derivative: 0xF1A40 = /"
   },
   {
    "addr": 25554,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.AccelFiltW1",
+   "description": "C63D2: FIR weight of the previous speed derivative, see C63D0"
   },
   {
    "addr": 25556,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.AccelFiltW2",
+   "description": "C63D4: FIR weight of the oldest speed derivative, see C63D0"
   },
   {
    "addr": 25558,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.DrvTrqHPFiltB0",
+   "description": "C63D6: high-pass filter on PropTorqueDriver giving 0xF1A2E, coefficient b0 Q12"
   },
   {
    "addr": 25560,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.DrvTrqHPFiltB1",
+   "description": "C63D8: PropTorqueDriver high-pass filter, coefficient b1 on the previous input, Q12 signed"
   },
   {
    "addr": 25562,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.DrvTrqHPFiltA1",
+   "description": "C63DA: PropTorqueDriver high-pass filter, feedback coefficient a1, Q12 signed"
   },
   {
    "addr": 25564,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.C63DC",
+   "description": "C63DC: gain of an integrator 0xF1A24 += * C63DC, 0xF1A2E being the high-passed driver prop torque"
   },
   {
    "addr": 25566,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.DrvTrqCorrGain",
+   "description": "C63DE: gain /256 on the torque correction 0xF1A20 = clamp"
   },
   {
    "addr": 25568,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.RatioFiltB0",
+   "description": "C63E0: DrivelineRatioFilt first order lowpass, coefficient b0 Q12"
   },
   {
    "addr": 25570,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.RatioFiltB1",
+   "description": "C63E2: DrivelineRatioFilt lowpass, coefficient b1 on the previous input, Q12"
   },
   {
    "addr": 25572,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.RatioFiltA1",
+   "description": "C63E4: DrivelineRatioFilt lowpass, feedback coefficient a1, Q12 signed"
   },
   {
    "addr": 25574,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.SpdDerivScale",
+   "description": "C63E6: scale between a speed step per 10 ms cycle and acceleration units: accel = |dv| * C63E6 / 32"
   },
   {
    "addr": 25576,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.Gravity",
+   "description": "C63E8: gravity, 157 = 9.81 at 1/16 m/s2"
   }
  ],
  "variantScalars": [
@@ -2378,16 +2592,76 @@
    "description": "C63EE: eLSD temperature above which the eLSD is shut down, off again below var 0x63F2"
   },
   {
+   "addr": 25586,
+   "size": 2,
+   "name": "ELSDSlipCal.OverTempOff",
+   "description": "C63F2: per-variant eLSD temperature below which the eLSD over-temperature shutdown 0xF19B9 ends (200 degC"
+  },
+  {
    "addr": 25590,
    "size": 2,
    "name": "ClutchRefCal.ReqLimInit",
    "description": "C63F6: initial request limit: seeds 0xF172A at init and the torque-based slip limit 0xF1722 on entry to state 0"
   },
   {
+   "addr": 25594,
+   "size": 2,
+   "name": "ClutchSlipCal.TrqLimGearInvalid",
+   "description": "C63FA: per-variant target of the clutch torque limit 0xF17B0 while the gear signal is invalid, taken as min and ramped down to"
+  },
+  {
    "addr": 25598,
    "size": 2,
    "name": "ClutchSlipCal.OilTempLimSpdOn",
    "description": "C63FE: vehicle reference speed above which the high-speed pair of oil temperature limits is used"
+  },
+  {
+   "addr": 25602,
+   "size": 2,
+   "name": "ClutchSlipCal.OilTempLimSpdOff",
+   "description": "C6402: per-variant VehRefSpeed above which the high-speed oil temperature limits stay selected once VehRefSpeed exceeded C63FE"
+  },
+  {
+   "addr": 25606,
+   "size": 2,
+   "name": "ClutchSlipCal.OilTempLimOn",
+   "description": "C6406: per-variant oil temperature above which the clutch over-temperature flag 0xF17AC sets at low speed"
+  },
+  {
+   "addr": 25610,
+   "size": 2,
+   "name": "ClutchSlipCal.OilTempLimOff",
+   "description": "C640A: per-variant oil temperature below which the clutch over-temperature flag 0xF17AC clears at low speed"
+  },
+  {
+   "addr": 25614,
+   "size": 2,
+   "name": "ClutchSlipCal.OilTempLimOnHiSpd",
+   "description": "C640E: per-variant oil temperature above which the clutch over-temperature flag 0xF17AC sets at high speed"
+  },
+  {
+   "addr": 25618,
+   "size": 2,
+   "name": "ClutchSlipCal.OilTempLimOffHiSpd",
+   "description": "C6412: per-variant oil temperature below which the clutch over-temperature flag clears at high speed"
+  },
+  {
+   "addr": 25622,
+   "size": 2,
+   "name": "ClutchSlipCal.CplTempLimOn",
+   "description": "C6416: per-variant coupling temperature estimate above which flag 0xF17B2 stops the clutch"
+  },
+  {
+   "addr": 25626,
+   "size": 2,
+   "name": "ClutchSlipCal.CplTempLimOff",
+   "description": "C641A: per-variant coupling temperature estimate below which flag 0xF17B2 clears"
+  },
+  {
+   "addr": 25630,
+   "size": 2,
+   "name": "SlipCal.EngRunSpdOn",
+   "description": "C641E: per-variant engine speed above which the engine counts as running (2688"
   },
   {
    "addr": 25634,
@@ -2402,10 +2676,34 @@
    "description": "C6426: engine speed above which flag 0xF17B6 is set"
   },
   {
+   "addr": 25642,
+   "size": 2,
+   "name": "ClutchSlipCal.HiEngSpdOff",
+   "description": "C642A: per-variant engine speed below which flag 0xF17B6 clears again (7424"
+  },
+  {
+   "addr": 25646,
+   "size": 2,
+   "name": "ClutchSlipCal.HiWhlSpdOn",
+   "description": "C642E: per-variant speed above which flag 0xF17C3 sets"
+  },
+  {
+   "addr": 25650,
+   "size": 2,
+   "name": "ClutchSlipCal.HiWhlSpdOff",
+   "description": "C6432: per-variant speed below which flag 0xF17C3 clears"
+  },
+  {
    "addr": 25654,
    "size": 2,
    "name": "ELSDRefCal.SideslipReqDeadband",
    "description": "C6436: deadband subtracted from |SideslipTerm| x factor / 1024 before the gain, raw"
+  },
+  {
+   "addr": 25658,
+   "size": 2,
+   "name": "ELSDRefCal.SideslipReqGain",
+   "description": "C643A: per-variant gain of the counter-steer request, /1024: request units per unit of |SideslipTerm| above the deadband C6436"
   },
   {
    "addr": 25662,
@@ -2424,6 +2722,36 @@
    "size": 2,
    "name": "ELSDRefCal.SlipCtrlTrqLatAccelMax",
    "description": "C6444: |LatAccelFilt| below which the slip controller input is scaled by T708A"
+  },
+  {
+   "addr": 25672,
+   "size": 2,
+   "name": "ELSDRefCal.SlipCtrlPGain",
+   "description": "C6448: per-variant proportional gain of the eLSD rear slip controller 0x996A on its input T7088, Q12"
+  },
+  {
+   "addr": 25676,
+   "size": 2,
+   "name": "ELSDRefCal.SlipCtrlIn2PGain",
+   "description": "C644C: per-variant proportional gain on the controller's second input"
+  },
+  {
+   "addr": 25680,
+   "size": 2,
+   "name": "ELSDRefCal.SlipCtrlIGain",
+   "description": "C6450: per-variant integral gain of the eLSD rear slip controller, trapezoidal: about C6450 / 32768 of the input added per 10 ms cycle"
+  },
+  {
+   "addr": 25684,
+   "size": 2,
+   "name": "ELSDRefCal.SlipCtrlTrackGain",
+   "description": "C6454: per-variant anti-windup tracking gain: the integral is pulled toward the limited slip request by about C6454 / 16384 of the difference per cycle"
+  },
+  {
+   "addr": 25688,
+   "size": 2,
+   "name": "ELSDRefCal.SlipCtrlIn2DGain",
+   "description": "C6458: per-variant derivative gain on the controller's second input, filtered with C645C"
   },
   {
    "addr": 25692,
@@ -2468,10 +2796,22 @@
    "description": "C6472: Q12 growth factor per cycle of the request ceiling 0xF1732 back to 0xFFFF after it was set to the request"
   },
   {
+   "addr": 25718,
+   "size": 2,
+   "name": "ClutchRefCal.ReqLimRecoverMinStep",
+   "description": "C6476: per-variant minimum rise per cycle of the request ceiling 0xF1732 while it recovers towards 0xFFFF by the factor C6472"
+  },
+  {
    "addr": 25722,
    "size": 2,
    "name": "ClutchRefCal.LowTrqLimReqThresh",
    "description": "C647A: slip request above which the 'request far above transmitted torque' counter may run"
+  },
+  {
+   "addr": 25726,
+   "size": 2,
+   "name": "ClutchRefCal.LowTrqLimReqMargin",
+   "description": "C647E: per-variant margin over the prop torque based request that the request must exceed for the low torque limiter counter 0xF1714 to run"
   },
   {
    "addr": 25730,
@@ -2534,6 +2874,12 @@
    "description": "C649E: rate gain for the drive factor 0xF18BE rise toward C64AA"
   },
   {
+   "addr": 25762,
+   "size": 2,
+   "name": "ClutchRefCal.DriveFacFallRate",
+   "description": "C64A2: per-variant rate gain for the drive factor 0xF18BE falling toward per-variant C64A6 when the offset is <= 0: weight k = -C64A2 x offset / 16 of 64 per cycle, clamped 1..63"
+  },
+  {
    "addr": 25766,
    "size": 2,
    "name": "ClutchRefCal.PreloadPedalFacMin",
@@ -2570,50 +2916,124 @@
    "description": "C64C2: a2 denominator coefficient of the 2nd order filter on the front axle speed step"
   },
   {
+   "addr": 25798,
+   "size": 2,
+   "name": "ClutchRefCal.FrontAccelFiltB0",
+   "description": "C64C6: per-variant b0 of the front axle speed step filter 0x9756, y = / a0"
+  },
+  {
+   "addr": 25802,
+   "size": 2,
+   "name": "ClutchRefCal.FrontAccelFiltB1",
+   "description": "C64CA: per-variant b1 of the front axle speed step filter 0x9756"
+  },
+  {
+   "addr": 25806,
+   "size": 2,
+   "name": "ClutchRefCal.FrontAccelFiltB2",
+   "description": "C64CE: per-variant b2 of the front axle speed step filter 0x9756"
+  },
+  {
+   "addr": 25810,
+   "size": 2,
+   "name": "ClutchRefCal.RearAccelFiltA0",
+   "description": "C64D2: per-variant a0 of the rear axle speed step filter 0x973C"
+  },
+  {
+   "addr": 25814,
+   "size": 2,
+   "name": "ClutchRefCal.RearAccelFiltA1",
+   "description": "C64D6: per-variant a1 of the rear axle speed step filter 0x973C"
+  },
+  {
    "addr": 25818,
    "size": 2,
    "name": "ClutchRefCal.RearAccelFiltA2",
    "description": "C64DA: a2 denominator coefficient of the 2nd order filter on the rear axle speed step"
   },
   {
+   "addr": 25822,
+   "size": 2,
+   "name": "ClutchRefCal.RearAccelFiltB0",
+   "description": "C64DE: per-variant b0 of the rear axle speed step filter 0x973C"
+  },
+  {
+   "addr": 25826,
+   "size": 2,
+   "name": "ClutchRefCal.RearAccelFiltB1",
+   "description": "C64E2: per-variant b1 of the rear axle speed step filter 0x973C"
+  },
+  {
+   "addr": 25830,
+   "size": 2,
+   "name": "ClutchRefCal.RearAccelFiltB2",
+   "description": "C64E6: per-variant b2 of the rear axle speed step filter 0x973C"
+  },
+  {
    "addr": 25834,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.UndersteerGrad",
+   "description": "C64EA: per-variant understeer gradient of the steady state model: steer = L*yaw/v + K*ay"
   },
   {
    "addr": 25838,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.ModelDynSpdMin",
+   "description": "C64EE: per-variant model speed above which the dynamic bicycle model runs"
   },
   {
    "addr": 25842,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.FrontCornerStiff",
+   "description": "C64F2: per-variant front axle cornering stiffness: front lateral force = C64F2 * front slip angle / 512"
   },
   {
    "addr": 25846,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.RearCornerStiff",
+   "description": "C64F6: per-variant rear axle cornering stiffness: rear lateral force = C64F6 * rear slip angle / 512"
   },
   {
    "addr": 25850,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.CgToFrontAxle",
+   "description": "C64FA: per-variant distance centre of gravity to front axle, Q9 m (549 = 1.07 m"
   },
   {
    "addr": 25854,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.CgToRearAxle",
+   "description": "C64FE: per-variant distance centre of gravity to rear axle, Q9 m"
   },
   {
    "addr": 25862,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.FrontTyreRelaxLen",
+   "description": "C6506: per-variant front tyre relaxation length: the front lateral force follows its target with time constant C6506*1024/v, never overshooting it"
   },
   {
    "addr": 25866,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.ModelMuMax",
+   "description": "C650A: per-variant road friction coefficient of the model, Q10: above speed 0xA01 the steer input is limited to the angle that gives mu * g lateral acceleration, mu*g*"
   },
   {
    "addr": 25870,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.FrontSpdDiv",
+   "description": "C650E: per-variant Q8 divisor from front axle speed to clutch input speed: ClutchInSpeed = FrontAxleSpeed x 256 / C650E"
+  },
+  {
+   "addr": 25874,
+   "size": 2,
+   "name": "VehCal.RearSpdDiv",
+   "description": "C6512: per-variant Q8 divisor on the rear side: ClutchOutSpeed = RearAxleSpeed x 256 / C6512, RearLRSpeedDiff = rear L/R difference x 256 / C6512, also read by CtrlDBHLSC"
   },
   {
    "addr": 25878,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.FrontDriveRatio",
+   "description": "C6516: per-variant front side drive ratio, Q10, paired with C651A: ClutchOutSpeed * C651A / C6516 maps the rear side onto the front side"
   },
   {
    "addr": 25882,
@@ -2623,7 +3043,9 @@
   },
   {
    "addr": 25886,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.PropTrqFac",
+   "description": "C651E: per-variant factor /256 on engine torque x DrivelineRatio / 4096 giving prop shaft torque"
   },
   {
    "addr": 25890,
@@ -2639,167 +3061,279 @@
   },
   {
    "addr": 25898,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.BrakeThrottlePedalMin",
+   "description": "C652A: per-variant AccPedalPos at or above which brake lamp on plus throttle, at VehRefSpeed <= C63A4, does not give the braking state VehState 1"
   },
   {
    "addr": 25902,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.St4SpdMax",
+   "description": "C652E: per-variant VehRefSpeed below which a rising edge of flag E7B7 arms state 4, and at which state 4 ends"
+  },
+  {
+   "addr": 25906,
+   "size": 2,
+   "name": "VehCal.St5SpdMaxOff",
+   "description": "C6532: per-variant VehRefSpeed below which state 5 is kept"
+  },
+  {
+   "addr": 25910,
+   "size": 2,
+   "name": "VehCal.St5SpdMaxOn",
+   "description": "C6536: per-variant VehRefSpeed below which state 5 is entered, on flag E7AE"
   },
   {
    "addr": 25914,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.SteerWheelbase",
+   "description": "C653A: per-variant wheelbase of the steer relation in model units (1426"
   },
   {
    "addr": 25918,
-   "size": 1
+   "size": 1,
+   "name": "VehCal.VehModeDelay",
+   "description": "C653E: per-variant byte, cycles the slower axle must stay more than C6540 above VehRefSpeed before VehMode is set: both axles spinning"
   },
   {
    "addr": 25920,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.VehModeSpdOffset",
+   "description": "C6540: per-variant speed margin the slower axle must exceed VehRefSpeed by for the VehMode counter"
   },
   {
    "addr": 25924,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.TyreAdaptSpdMin",
+   "description": "C6544: per-variant VehRefSpeed above which the steady driving window of the front/rear tyre mismatch adaptation may run"
+  },
+  {
+   "addr": 25928,
+   "size": 2,
+   "name": "VehCal.TyreAdaptEngTrqMin",
+   "description": "C6548: per-variant signed minimum EngineTorqueActual for the steady window"
   },
   {
    "addr": 25932,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.TyreAdaptTrqBand",
+   "description": "C654C: per-variant max deviation of EngineTorqueActual from its value at the start of the steady window"
   },
   {
    "addr": 25936,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.TyreAdaptEngSpdBand",
+   "description": "C6550: per-variant max deviation of EngineSpeed from its value at the start of the steady window"
   },
   {
    "addr": 25940,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.TyreAdaptSpdBand",
+   "description": "C6554: per-variant max deviation of VehRefSpeed from its value at the start of the steady window"
   },
   {
    "addr": 25948,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.AdaptHighSpd",
+   "description": "C655C: per-variant speed used by the adaptations: in the steady window it replaces the even-wheels test, in FUN_0488d0 the mean speed must exceed it for the negative slip check, and FUN_03f96c needs the wheel mean above it to accumulate its sensor samples"
   },
   {
    "addr": 25952,
-   "size": 1
+   "size": 1,
+   "name": "VehCal.TyreAdaptSteadyCycles",
+   "description": "C6560: per-variant number of 10 ms cycles the steady conditions must hold before samples are accumulated"
   },
   {
    "addr": 25954,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.TyreAdaptDistMin",
+   "description": "C6562: per-variant distance to cover before an adaptation step: accumulated VehRefSpeed / 512 must reach C6562, with more than 20 samples"
   },
   {
    "addr": 25958,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.FrontTyreLongStiff",
+   "description": "C6566: per-variant front tyre longitudinal slip stiffness: expected front slip = front torque * 2 / C6566"
   },
   {
    "addr": 25962,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.RearTyreLongStiff",
+   "description": "C656A: per-variant rear tyre longitudinal slip stiffness: expected rear slip = rear torque * 2 / C656A"
   },
   {
    "addr": 25966,
-   "size": 1
+   "size": 1,
+   "name": "VehCal.TyreAdaptNegSlipRuns",
+   "description": "C656E: per-variant number of consecutive adaptation runs with too negative clutch slip before the mismatch valid flag if_F1858 is cleared"
   },
   {
    "addr": 25968,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.TyreAdaptUpTrqMin",
+   "description": "C6570: per-variant mean prop torque needed to adapt the mismatch upwards"
   },
   {
    "addr": 25972,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.TyreAdaptDnTrqMin",
+   "description": "C6574: per-variant signed mean prop torque above which the mismatch may adapt downwards"
   },
   {
    "addr": 25976,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.TyreAdaptNegSlipFac",
+   "description": "C6578: per-variant signed factor for the plausibility check: mean clutch slip below VehRefSpeed * C6578 at positive torque and speed > C655C counts a bad run"
   },
   {
    "addr": 25980,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.LRDiffPlausYawMin",
+   "description": "C657C: per-variant wheel based yaw value 0xF189E below which a rear L/R difference larger than twice the plausible limit is discarded"
   },
   {
    "addr": 25984,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.LRDiffMaxCurvFac",
+   "description": "C6580: per-variant low speed part of the largest plausible rear L/R wheel speed difference: C6580 * VehRefSpeed / 512, the turn radius limit"
   },
   {
    "addr": 25988,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.LRDiffMaxLatAccel",
+   "description": "C6584: per-variant high speed part of the largest plausible rear L/R wheel speed difference: C6584 * 512 / VehRefSpeed, the lateral acceleration limit"
   },
   {
    "addr": 25992,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.LRDiffRearSpinTol",
+   "description": "C6588: per-variant margin by which a rear wheel may exceed its front wheel before it is clipped for the L/R difference"
   },
   {
    "addr": 25996,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.LRDiffMaxMargin",
+   "description": "C658C: per-variant margin factor /256 on the plausible L/R difference limit 0xF18B2"
   },
   {
    "addr": 26000,
-   "size": 1
+   "size": 1,
+   "name": "VehCal.LRDiffSlowCycles",
+   "description": "C6590: per-variant byte, cycles the slow slew rate C6592 applies to WheelLRDiffAbs after a one-sided rear wheel disturbance"
   },
   {
    "addr": 26002,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.LRDiffSlewSlow",
+   "description": "C6592: per-variant max change per cycle of the rear L/R wheel speed difference just after a one-sided wheel disturbance"
   },
   {
    "addr": 26006,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.LRDiffSlewNormal",
+   "description": "C6596: per-variant max change per cycle of the rear L/R wheel speed difference in normal running"
   },
   {
    "addr": 26010,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.LRDiffWheelChgRatio",
+   "description": "C659A: per-variant ratio /256: the rear wheels changing in opposite directions, or one changing more than C659A/256 times the other in the same direction, counts as a one-sided disturbance and restarts the slow slew period"
   },
   {
    "addr": 26014,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.CornerFRDiffGeoFac",
+   "description": "C659E: per-variant geometric part of the expected front minus rear speed difference in a turn: * yaw^2 / 16384"
   },
   {
    "addr": 26018,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.CornerFRDiffSpdFac",
+   "description": "C65A2: per-variant speed proportional reduction of the expected front minus rear speed difference in a turn, see C659E"
   },
   {
    "addr": 26022,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.YawToLRDiffFac",
+   "description": "C65A6: per-variant conversion between a yaw signal and the left/right wheel speed difference, in effect the track width"
   },
   {
    "addr": 26030,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.RefSpdUpAccelGain",
+   "description": "C65AE: per-variant gain /256 on the torque based acceleration 0xF1A38 giving the largest rise of VehRefSpeed per cycle"
   },
   {
    "addr": 26034,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.RefSpdUpAccelMin",
+   "description": "C65B2: per-variant floor on the acceleration used for the VehRefSpeed up step"
   },
   {
    "addr": 26038,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.RefSpdDnAccelGain",
+   "description": "C65B6: per-variant gain /256 on the acceleration giving the largest fall of VehRefSpeed per cycle when no brake flag is set"
   },
   {
    "addr": 26042,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.RefSpdDnAccelMin",
+   "description": "C65BA: per-variant floor on the acceleration used for the VehRefSpeed down step without braking"
   },
   {
    "addr": 26046,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.RefSpdDnBrakeGain",
+   "description": "C65BE: per-variant gain /256 on the fixed deceleration cal 0x63E8 giving the VehRefSpeed down step while the brake lamp switch or flag 0xE7B7 is set, and the tracking step when the wheels are uneven"
+  },
+  {
+   "addr": 26050,
+   "size": 2,
+   "name": "VehCal.RefSpdRearLRDiffMax",
+   "description": "C65C2: per-variant |RL - RR| wheel speed difference below which the rear wheels count as even and VehRefSpeed may step freely towards the rear mean"
   },
   {
    "addr": 26054,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.RefSpdRearLRDiffTol",
+   "description": "C65C6: per-variant tolerance added to the expected L/R difference 0xF185A in the even-rear-wheels test of the reference speed estimator"
   },
   {
    "addr": 26062,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.VehMass",
+   "description": "C65CE: per-variant vehicle mass: acceleration from torque = * 1024 / ratio * 16 / C65CE"
   },
   {
    "addr": 26066,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.VehMassMax",
+   "description": "C65D2: per-variant second mass, 2225: 0xF1A36 = the same actual-torque acceleration as 0xF1A38 divided by C65D2 instead of C65CE, the lowest plausible acceleration"
+  },
+  {
+   "addr": 26070,
+   "size": 2,
+   "name": "VehCal.DrvRatioMinManual",
+   "description": "C65D6: per-variant lower clamp of DrivelineRatio (EngineSpeed*2048/ClutchInSpeed, Q11"
   },
   {
    "addr": 26074,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.DrvRatioMaxManual",
+   "description": "C65DA: per-variant upper clamp of DrivelineRatio while flag 0xE7BC = 0"
   },
   {
    "addr": 26078,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.DrvRatioMinAuto",
+   "description": "C65DE: per-variant lower clamp of DrivelineRatio while flag 0xE7BC = 1"
   },
   {
    "addr": 26082,
-   "size": 2
+   "size": 2,
+   "name": "VehCal.DrvRatioMaxAuto",
+   "description": "C65E2: per-variant upper clamp of DrivelineRatio while flag 0xE7BC = 1"
   }
  ]
 }

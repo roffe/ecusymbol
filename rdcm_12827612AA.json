@@ -16,8 +16,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T6092: speed-dependent allowance added to |TurnSignal + 0xF1904 * VehRefSpeed / 2048| when the hot warning is off",
-   "input": "vehicle reference speed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "vehicle reference speed, raw"
   },
   {
    "name": "ELSDSlipCal.ReqDecRateReq",
@@ -29,8 +28,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T60A6: release rate factor: allowed request drop per cycle = z * C6094 * C6095 / 100 / 8192",
-   "input": "eLSD valve request of the previous cycle 0xF19BE, request units",
-   "nameSource": "hand: read thr_CtrlDBHLSCLimitedThread; mode 0xC looks like a test mode, not confirmed"
+   "input": "eLSD valve request of the previous cycle 0xF19BE, request units"
   },
   {
    "name": "ELSDSlipCal.ReqDecStepTemp",
@@ -42,8 +40,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T60C4: allowed eLSD valve request drop per cycle, request units",
-   "input": "eLSD temperature estimate, degC",
-   "nameSource": "hand: read the callers: FUN_046410(.., FUN_046ca8()), Q13 temperature estimate; axis -20..110"
+   "input": "eLSD temperature estimate, degC"
   },
   {
    "name": "ELSDSlipCal.ReqLinFacInv",
@@ -55,8 +52,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T60FE: divisor, Q14",
-   "input": "eLSD model value after the temperature and slip division, raw",
-   "nameSource": "hand: read FUN_0468c8: x is the request after the offset/scale and T6126, T6134 corrections (gregrolka: rear L/R difference minus yaw)"
+   "input": "eLSD model value after the temperature and slip division, raw"
   },
   {
    "name": "ELSDSlipCal.ReqLinFac",
@@ -68,8 +64,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T6110: torque model factor, Q14",
-   "input": "scaled eLSD valve request, raw",
-   "nameSource": "hand: read FUN_04661e: runs the FUN_0468c8 chain backwards; axis and data mirror T60FE"
+   "input": "scaled eLSD valve request, raw"
   },
   {
    "name": "ELSDSlipCal.TempTrqFac",
@@ -81,8 +76,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T6126: torque per request factor, Q14",
-   "input": "eLSD temperature estimate, degC",
-   "nameSource": "hand: read FUN_0468c8 + gregrolka; x = FUN_046ca8, Q13 temperature estimate"
+   "input": "eLSD temperature estimate, degC"
   },
   {
    "name": "ELSDSlipCal.SlipSpdTrqFac",
@@ -94,8 +88,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T6134: torque per request factor, Q14",
-   "input": "|rear L/R speed difference|, raw speed",
-   "nameSource": "hand: read FUN_0468c8 + gregrolka"
+   "input": "|rear L/R speed difference|, raw speed"
   },
   {
    "name": "ELSDSlipCal.BudgetDrainReq",
@@ -107,8 +100,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T614A: budget drain per cycle x 100",
-   "input": "eLSD valve request before the budget factor, request units",
-   "nameSource": "hand: read FUN_046b90: 0xF19C8 -= max(T614A(request), T615C(temperature)) / 100 each cycle, refilled to cal 0x60E8 at zero request; scales the factor 0xF19CA"
+   "input": "eLSD valve request before the budget factor, request units"
   },
   {
    "name": "ELSDSlipCal.BudgetDrainTemp",
@@ -120,8 +112,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T615C: budget drain per cycle x 100",
-   "input": "eLSD temperature estimate, degC",
-   "nameSource": "hand: read FUN_046b90, axis 40..55 fits degC"
+   "input": "eLSD temperature estimate, degC"
   },
   {
    "name": "ClutchSlipCal.ReqLinFac",
@@ -133,8 +124,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T6208: torque model factor, Q14",
-   "input": "scaled valve request, raw",
-   "nameSource": "gregrolka"
+   "input": "scaled valve request, raw"
   },
   {
    "name": "ClutchSlipCal.TempTrqFac",
@@ -146,8 +136,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T621E: torque per request factor, Q14",
-   "input": "coupling temperature estimate, degC",
-   "nameSource": "gregrolka; axis -40..120"
+   "input": "coupling temperature estimate, degC"
   },
   {
    "name": "ClutchSlipCal.SlipSpdTrqFac",
@@ -159,8 +148,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T6228: torque per request factor, Q14",
-   "input": "|coupling slip speed| = |0xF186C|, raw speed",
-   "nameSource": "gregrolka"
+   "input": "|coupling slip speed| = |0xF186C|, raw speed"
   },
   {
    "name": "ClutchSlipCal.FrontSlipTrqFac",
@@ -172,8 +160,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T623E: torque per request factor, Q14",
-   "input": "front slip peak 0xF17C4 = max, raw speed",
-   "nameSource": "gregrolka"
+   "input": "front slip peak 0xF17C4 = max, raw speed"
   },
   {
    "name": "ELSDRefCal.StabReqMaxTyreDiff",
@@ -185,8 +172,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T6278: max of the stability request 0xF19A0, request units",
-   "input": "|learned rear tyre L/R correction 0xF1904 x VehRefSpeed / 2048|: the rear L/R speed difference a tyre size mismatch gives at this speed, raw",
-   "nameSource": "hand: read FUN_043a9c; 0xF1904 from FUN_0442ca (CtrlDBVehicle), product looks yaw rate like"
+   "input": "|learned rear tyre L/R correction 0xF1904 x VehRefSpeed / 2048|: the rear L/R speed difference a tyre size mismatch gives at this speed, raw"
   },
   {
    "name": "ClutchRefCal.ReqFallFac",
@@ -198,8 +184,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T62C6: Q14 factor per 10 ms cycle: the request may fall to prev x this at the most",
-   "input": "VehRefSpeed, raw speed units",
-   "nameSource": "hand: two call paths (VehRefSpeed, 0xF171E)"
+   "input": "VehRefSpeed, raw speed units"
   },
   {
    "name": "ClutchRefCal.ReqFallStepMin",
@@ -211,8 +196,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T62DC: request units per cycle: the request may always drop by at least this much",
-   "input": "VehRefSpeed, raw speed units",
-   "nameSource": "hand: two call paths (VehRefSpeed, 0xF171E)"
+   "input": "VehRefSpeed, raw speed units"
   },
   {
    "name": "ClutchRefCal.ReqFacInhibited",
@@ -224,8 +208,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T62EE: Q14 factor on the request when flag 0xF1858 is clear",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ELSDVehCal.BankAngleSqrt",
@@ -237,8 +220,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T633E: square root, about sqrt, raw",
-   "input": "|discriminant| of the bank angle quadratic, raw",
-   "nameSource": "axis up to 40000; FUN_043b76 (LatAccel, VehRefSpeed, YawRate); guess"
+   "input": "|discriminant| of the bank angle quadratic, raw"
   },
   {
    "name": "ELSDVehCal.BankAngleAcos",
@@ -250,8 +232,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T6360: angle in rad, Q14",
-   "input": "|cos| of the bank angle x 256, raw",
-   "nameSource": "axis 256..128 is cos x 256; FUN_043b76 (bicycle model inputs LatAccel, VehRefSpeed, YawRate)"
+   "input": "|cos| of the bank angle x 256, raw"
   },
   {
    "name": "ELSDVehCal.TyreUnlearnedTrqReqMax",
@@ -263,8 +244,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T6392: cap on the eLSD drive torque request 0xE7FE while the rear tyre L/R learning has not converged, request units",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "InputCal.PedalDrvTrqFloor",
@@ -276,8 +256,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T7062: fraction of EngineTorqueMax, Q10",
-   "input": "accelerator pedal AccPedalPos, 0.5 %/unit",
-   "nameSource": "trace + gregrolka"
+   "input": "accelerator pedal AccPedalPos, 0.5 %/unit"
   },
   {
    "name": "ELSDRefCal.DriveTrqReqSpdFac",
@@ -289,8 +268,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T7064: factor on the drive torque request, /1024",
-   "input": "VehRefSpeed, raw wheel speed units",
-   "nameSource": "trace + gregrolka (eLSD reference speed)"
+   "input": "VehRefSpeed, raw wheel speed units"
   },
   {
    "name": "ELSDRefCal.DriveTrqReqYawFac",
@@ -302,8 +280,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T7066: factor on the drive torque request, /1024",
-   "input": "min unsigned",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "min unsigned"
   },
   {
    "name": "ELSDRefCal.DriveTrqReq",
@@ -315,8 +292,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T7068: drive torque part of the eLSD request, request units",
-   "input": "DriveTorqueEst 0xF18F6, raw signed",
-   "nameSource": "trace (0xF18F6)"
+   "input": "DriveTorqueEst 0xF18F6, raw signed"
   },
   {
    "name": "ELSDRefCal.DriveTrqReqMinSpd",
@@ -328,8 +304,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T706A: floor on the drive torque request, request units",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "hand: two call paths (VehRefSpeed, 0xF19A0); speed scale axis"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ELSDRefCal.DriveTrqReqObsFac",
@@ -341,8 +316,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T706C: factor on the drive torque request, /1024",
-   "input": "|ObserverStateA|",
-   "nameSource": "hand: slice in FUN_044fb0"
+   "input": "|ObserverStateA|"
   },
   {
    "name": "ELSDRefCal.DriveTrqReqLRDiffFac",
@@ -354,8 +328,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T706E: factor on the drive torque request, /1024",
-   "input": "RearLRSpeedDiffSigned minus T7070, raw signed",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "RearLRSpeedDiffSigned minus T7070, raw signed"
   },
   {
    "name": "ELSDRefCal.LRDiffOffsetSpd",
@@ -367,8 +340,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T7070: offset subtracted from RearLRSpeedDiffSigned before T706E, raw wheel speed units",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "hand: two call paths (VehRefSpeed, 0xF19A0); speed scale axis"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ELSDRefCal.LiftOffReqPedal",
@@ -380,8 +352,7 @@
    "axisType": "u8",
    "dataType": "u16",
    "description": "T7072: request added to T7074 while the pedal is falling, request units",
-   "input": "AccPedalPos, raw",
-   "nameSource": "hand: read FUN_045bc2"
+   "input": "AccPedalPos, raw"
   },
   {
    "name": "ELSDRefCal.LiftOffReq",
@@ -393,8 +364,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T7074: lift-off part of the stability request, request units",
-   "input": "AccPedalPos minus its low pass 0xF19A2: pedal rate, negative = pedal being released, raw signed",
-   "nameSource": "hand: read FUN_045bc2: input minus its own low pass (0xF19A2), a rate / high pass"
+   "input": "AccPedalPos minus its low pass 0xF19A2: pedal rate, negative = pedal being released, raw signed"
   },
   {
    "name": "ELSDRefCal.StabReqSpdFac",
@@ -406,8 +376,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T7076: factor on the lift-off request, /1024",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ELSDRefCal.StabReqLatAccelFac",
@@ -419,8 +388,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T7078: factor on the counter-steer request, /1024",
-   "input": "|LatAccelFilt|, raw",
-   "nameSource": "hand: slice in FUN_04598e"
+   "input": "|LatAccelFilt|, raw"
   },
   {
    "name": "ELSDRefCal.StabReqAccelFac",
@@ -432,8 +400,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T707A: factor on the counter-steer request, /1024",
-   "input": "RefSpeedEstAux 0xF1A38 (speed derivative from the reference speed estimator, same form as VehAccel",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "RefSpeedEstAux 0xF1A38 (speed derivative from the reference speed estimator, same form as VehAccel"
   },
   {
    "name": "ELSDRefCal.SlipBandSpdActive",
@@ -445,8 +412,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T707C: allowed rear L/R wheel speed difference while slip control is active, raw wheel speed units: about half of T707E, the hysteresis",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "hand: read FUN_045424"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ELSDRefCal.SlipBandSpd",
@@ -458,8 +424,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T707E: allowed rear L/R wheel speed difference before slip control acts, raw wheel speed units, used while slip control is inactive",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "hand: read FUN_045424"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ELSDRefCal.SlipBandLatAccelFac",
@@ -471,8 +436,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T7080: factor on the slip band, /512",
-   "input": "|LatAccelFilt|, raw",
-   "nameSource": "hand: slice in FUN_045424 (p2 = 0xF18E2)"
+   "input": "|LatAccelFilt|, raw"
   },
   {
    "name": "ELSDRefCal.SlipBandObsFac",
@@ -484,8 +448,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T7082: factor on the slip band, /512",
-   "input": "0xF1998 = low pass of |ObserverStateA|, raw",
-   "nameSource": "hand: slice in FUN_045424 (p3 = 0xF1AAE, filtered into 0xF1998)"
+   "input": "0xF1998 = low pass of |ObserverStateA|, raw"
   },
   {
    "name": "ELSDRefCal.SlipBandSpdFacLowGear",
@@ -497,8 +460,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T7084: factor on the slip band, /512",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "hand: slice in FUN_045424 (p1)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ELSDRefCal.SlipBandPropTrqFac",
@@ -510,8 +472,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T7086: factor on the slip band, /512",
-   "input": "PropTorque 0xF1902, raw signed",
-   "nameSource": "hand: read FUN_045424 + FUN_045068: p4 = FUN_045068 param 2 = 0xF1902"
+   "input": "PropTorque 0xF1902, raw signed"
   },
   {
    "name": "ELSDRefCal.SlipCtrlIn",
@@ -523,8 +484,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T7088: input of the rear slip controller, signed: positive builds the request, negative winds it down",
-   "input": "0xF1964: excess rear L/R wheel speed difference over the allowed band, floored at C6284, raw signed",
-   "nameSource": "gregrolka; trace: FUN_045766 result"
+   "input": "0xF1964: excess rear L/R wheel speed difference over the allowed band, floored at C6284, raw signed"
   },
   {
    "name": "ELSDRefCal.SlipCtrlTrqFac",
@@ -536,8 +496,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T708A: factor on the slip controller input, /512",
-   "input": "DriveTorqueEst 0xF18F6, raw signed",
-   "nameSource": "trace (0xF18F6) + gregrolka (engine torque)"
+   "input": "DriveTorqueEst 0xF18F6, raw signed"
   },
   {
    "name": "ELSDRefCal.BrakeReqMax",
@@ -549,8 +508,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T708C: max eLSD reference in DB state 1, request units",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "hand: slice in thr_CtrlDBRefGenThread (x = FUN_041c14())"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ELSDRefCal.RearSpinThreshOn",
@@ -562,8 +520,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T708E: RearMinWheelMinusRef above which both rear wheels count as spinning, raw wheel speed units",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "trace"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ELSDRefCal.RearSpinThreshOff",
@@ -575,8 +532,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T7090: RearMinWheelMinusRef threshold while rear spin is flagged, raw",
-   "input": "VehRefSpeed, raw (decompile",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw (decompile"
   },
   {
    "name": "ClutchRefCal.LatAccelTrqShare",
@@ -588,8 +544,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T7092: clutch torque share for cornering, before the T7094 gain",
-   "input": "lateral term: min, 0 when their signs differ, signed by sign",
-   "nameSource": "gregrolka (0x180 signal)"
+   "input": "lateral term: min, 0 when their signs differ, signed by sign"
   },
   {
    "name": "ClutchRefCal.LatShareGain",
@@ -601,8 +556,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T7094: Q10 gain on T7092's share",
-   "input": "RefSpeedEstAux, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "RefSpeedEstAux, raw"
   },
   {
    "name": "ClutchRefCal.YawErrTrq",
@@ -614,8 +568,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T7096: request term 0xF17CA before speed / pedal gains",
-   "input": "yaw rate error signed by the yaw direction, inverted for up to C62AE cycles after a sign flip",
-   "nameSource": "hand: read FUN_03e9a8 / FUN_03ec7e"
+   "input": "yaw rate error signed by the yaw direction, inverted for up to C62AE cycles after a sign flip"
   },
   {
    "name": "ClutchRefCal.ObsExcessThresh",
@@ -627,8 +580,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T7098: threshold subtracted from the observer excess 0xF1AA2",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.ObsExcessTrq",
@@ -640,8 +592,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T709A: term 0xF17DA",
-   "input": "peak-held observer excess 0xF17D2",
-   "nameSource": "hand: read FUN_03ef0a: 0xF17D2 = decaying (cal 0x646E) peak of max(0, LatAccel - T7098(speed))"
+   "input": "peak-held observer excess 0xF17D2"
   },
   {
    "name": "ClutchRefCal.ObsExcessSpdGain",
@@ -653,8 +604,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T709C: Q10 gain on T709A's term",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.YawErrPedalGain",
@@ -666,8 +616,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T709E: Q10 gain on the yaw error term",
-   "input": "AccPedalPos, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "AccPedalPos, raw"
   },
   {
    "name": "ClutchRefCal.YawErrSpdGainPos",
@@ -679,8 +628,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70A0: Q10 gain on the yaw error term when the error is >= 0: 0 below 5120, 1.0 from 6656",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.YawErrSpdGainNeg",
@@ -692,8 +640,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70A2: Q10 gain on the yaw error term when the error is < 0",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.BrakeTrqShare",
@@ -705,8 +652,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T70A4: Q12 share of |PropTorqueAct| put on the clutch while braking",
-   "input": "RefSpeedEstAux",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "RefSpeedEstAux"
   },
   {
    "name": "ClutchRefCal.BrakeTrqShareMax",
@@ -718,8 +664,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70A6: Q12 upper limit of the braking torque share",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.BrakeTrqShareMin",
@@ -731,8 +676,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70A8: Q12 lower limit of the braking torque share",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.BrakeSlipFac",
@@ -744,8 +688,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T70AA: Q8 factor on the braking torque share: 1.0 up to 1 % front-faster, 0 above 10 %",
-   "input": "relative front-rear slip FrontRearSpeedDiff*2048/VehRefSpeed",
-   "nameSource": "hand: read FUN_03d600: a curve over other curves' outputs"
+   "input": "relative front-rear slip FrontRearSpeedDiff*2048/VehRefSpeed"
   },
   {
    "name": "ClutchRefCal.BrakeEstDiffFac",
@@ -757,8 +700,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T70AC: Q8 factor on the braking share, 256 everywhere = no effect in this calibration",
-   "input": "0xF1A40 - RefSpeedEstAux",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "0xF1A40 - RefSpeedEstAux"
   },
   {
    "name": "ClutchRefCal.BrakeYawFac",
@@ -770,8 +712,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70AE: Q8 factor on the braking torque share, 256 everywhere = no effect here",
-   "input": "YawSignal, raw",
-   "nameSource": "trace"
+   "input": "YawSignal, raw"
   },
   {
    "name": "ClutchRefCal.PreloadReqMin",
@@ -783,8 +724,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T70B0: request units: floor of the base request",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.PreloadReq",
@@ -796,8 +736,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T70B2: request units: base clutch request before yaw and pedal factors",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.PreloadYawFac",
@@ -809,8 +748,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T70B4: Q8 factor on the base request",
-   "input": "YawSignal2, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "YawSignal2, raw"
   },
   {
    "name": "ClutchRefCal.PreloadPedalFallRate",
@@ -822,8 +760,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T70B6: rate gain for the pedal factor 0xE7FC falling to C64A6 when the pedal is below C648A or braking",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.AccelTrqShare",
@@ -835,8 +772,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T70B8: Q12 share of the prop torque put on the clutch",
-   "input": "VehAccel: acceleration the drive torque gives, / ratio / vehicle mass, raw",
-   "nameSource": "trace (gregrolka: engine torque actual)"
+   "input": "VehAccel: acceleration the drive torque gives, / ratio / vehicle mass, raw"
   },
   {
    "name": "ClutchRefCal.AccelDiffShareFac",
@@ -848,8 +784,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T70BA: Q8 factor on T70B8's share",
-   "input": "VehAccel2 - max, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehAccel2 - max, raw"
   },
   {
    "name": "ClutchRefCal.TrqShareSpdFac",
@@ -861,8 +796,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70BC: Q8 speed factor on the torque share, weighted/128",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "trace + gregrolka (reference speed)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.TrqShareSpdFacAlt",
@@ -874,8 +808,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70BE: Q8 speed factor on the torque share, weighted E7B6/128",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "trace"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.TrqShareMax",
@@ -887,8 +820,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70C0: Q12 upper limit of the torque share",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "trace"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.TrqShareMin",
@@ -900,8 +832,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70C2: Q12 lower limit of the torque share",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "trace"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.TrqShareYawFac",
@@ -913,8 +844,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70C4: Q8 factor on the torque share",
-   "input": "YawSignal, raw",
-   "nameSource": "trace (0xF1874) + gregrolka (yaw, unconfirmed)"
+   "input": "YawSignal, raw"
   },
   {
    "name": "ClutchRefCal.TurnTrqFac",
@@ -926,8 +856,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T70C6: Q8 factor on FUN_042fce's engine-side slip torque",
-   "input": "Curvature + if_F1860 + AxleRatioMismatch",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "Curvature + if_F1860 + AxleRatioMismatch"
   },
   {
    "name": "ClutchRefCal.EngSideSlipTrq",
@@ -939,8 +868,7 @@
    "axisType": "s16",
    "dataType": "u16",
    "description": "T70C8: torque added: 0 below 256, 200 at 576, 1000 at 1792, 1500 from 5376",
-   "input": "engine-side prop speed excess: FrontSlipEngineSide or PropSpeedRatioTransient, raw speed units",
-   "nameSource": "trace (0xF1724/0xF172E); gregrolka: engine speed"
+   "input": "engine-side prop speed excess: FrontSlipEngineSide or PropSpeedRatioTransient, raw speed units"
   },
   {
    "name": "ClutchRefCal.EngSlipTrqSpdFac",
@@ -952,8 +880,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T70CA: Q8 factor on FUN_042fce's engine-side slip torque",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "trace"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.OverrunSlipTrqWt",
@@ -965,8 +892,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T70CC: weight W of the overrun slip torque: out = * W/",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "trace"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.ReqMinLowSpd",
@@ -978,8 +904,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T70CE: request units: floor of the state 0 torque request 0xF18C0",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "trace"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.SlipStartThresh",
@@ -991,8 +916,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70D0: speed difference subtracted from the front slip error while the slip hold timer 0xF1738 is 0: extra margin before the slip controller starts",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "trace"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.SlipTolFront",
@@ -1004,8 +928,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70D2: allowed front-minus-rear axle speed difference before slip control acts",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "trace"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.SlipTolRear",
@@ -1017,8 +940,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70D4: lower band base: allowed rear-faster difference, used as the error when prop torque is negative",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "trace"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.SlipTolYawAdd",
@@ -1030,8 +952,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70D6: speed difference added to the upper band and subtracted from the lower band",
-   "input": "YawSignal, raw",
-   "nameSource": "trace"
+   "input": "YawSignal, raw"
   },
   {
    "name": "ClutchRefCal.SlipReqStepLim",
@@ -1043,8 +964,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T70D8: change applied to 0xF1736 per cycle: about 1:1 upwards, falls limited",
-   "input": "slip request target minus current request 0xF1736",
-   "nameSource": "hand: read FUN_03c818; axis 0, -800, data follows x below 0"
+   "input": "slip request target minus current request 0xF1736"
   },
   {
    "name": "ClutchRefCal.SlipIntGain",
@@ -1056,8 +976,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70DA: integral gain on the slip error",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "trace"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.FrontAccelGain",
@@ -1069,8 +988,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70DC: gain /256 on the filtered front axle speed change per cycle",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "trace"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.RearAccelGain",
@@ -1082,8 +1000,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70DE: gain /256 on the filtered rear axle speed decrease per cycle",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "trace"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "ClutchRefCal.FrontSpdStepLim",
@@ -1095,8 +1012,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T70E0: step taken by the tracker per cycle: the front axle speed change fed to the D filter",
-   "input": "FrontAxleSpeed+0x8000 minus its tracked copy 0xF178A",
-   "nameSource": "hand: slice in FUN_03c818"
+   "input": "FrontAxleSpeed+0x8000 minus its tracked copy 0xF178A"
   },
   {
    "name": "ClutchRefCal.RearSpdStepLim",
@@ -1108,8 +1024,7 @@
    "axisType": "s16",
    "dataType": "s16",
    "description": "T70E2: step per cycle of the rear axle speed tracker: rear axle speed change fed to the D filter",
-   "input": "RearAxleSpeed+0x8000 minus its tracked copy 0xF173A",
-   "nameSource": "hand: slice in FUN_03c818"
+   "input": "RearAxleSpeed+0x8000 minus its tracked copy 0xF173A"
   },
   {
    "name": "ELSDVehCal.TurnLRDiffTol",
@@ -1121,8 +1036,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T70E4: allowed deviation of TurnSignal from the L/R difference expected from the yaw / steering signal, raw speed units",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "VehCal.SteerAngleMap",
@@ -1134,8 +1048,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70E6: steer angle used by the vehicle model, same scale: progressive steering gear",
-   "input": "|steering angle| 0xE77C, raw",
-   "nameSource": "hand: read FUN_0400c6; axis 190..9541 / data falls like a coefficient"
+   "input": "|steering angle| 0xE77C, raw"
   },
   {
    "name": "VehCal.RoadLoadTrq",
@@ -1147,8 +1060,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70E8: driving resistance torque subtracted from the prop shaft torque, raw torque units",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "VehCal.TyreAdaptDiffOffset",
@@ -1160,8 +1072,7 @@
    "axisType": "u16",
    "dataType": "s16",
    "description": "T70EA: expected front minus rear speed difference subtracted before normalising, raw wheel speed units",
-   "input": "VehRefSpeed, raw",
-   "nameSource": "expression (decompiled x, params replaced by traced sources; \"local\" = computed in the function)"
+   "input": "VehRefSpeed, raw"
   },
   {
    "name": "VehCal.TyreAdaptGainRearTrq",
@@ -1173,8 +1084,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T70EC: adaptation gain Q14",
-   "input": "|mean rear torque| 0xF1A80 = mean 0xE7C0 * C651A / 16384, prop torque units",
-   "nameSource": "hand: slice in FUN_0488d0"
+   "input": "|mean rear torque| 0xF1A80 = mean 0xE7C0 * C651A / 16384, prop torque units"
   },
   {
    "name": "VehCal.TyreAdaptGainSlip",
@@ -1186,8 +1096,7 @@
    "axisType": "u16",
    "dataType": "u16",
    "description": "T70EE: adaptation gain Q14",
-   "input": "|mean clutch slip 0xF186C| over the window, raw",
-   "nameSource": "hand: slice in FUN_0488d0, not read further"
+   "input": "|mean clutch slip 0xF186C| over the window, raw"
   }
  ],
  "tables": [

@@ -48,6 +48,7 @@ var rdcmDefinitions = map[string][]byte{
 type rdcmRange struct{ addr, length uint32 }
 
 type rdcmCurve struct {
+	Name        string `json:"name"`
 	Desc        uint32 `json:"desc"`
 	Axis        uint32 `json:"axis"`
 	Data        uint32 `json:"data"`
@@ -72,8 +73,10 @@ type rdcmTable struct {
 }
 
 type rdcmScalar struct {
-	Addr uint32 `json:"addr"`
-	Size int    `json:"size"`
+	Name        string `json:"name"`
+	Description string `json:"description"`
+	Addr        uint32 `json:"addr"`
+	Size        int    `json:"size"`
 }
 
 type rdcmDefs struct {
@@ -210,7 +213,10 @@ func rdcmSymbols(image []byte, defs *rdcmDefs) ([]*Symbol, AxisInformation, map[
 	for _, c := range defs.Curves {
 		as, ds := rdcmTypeSize(c.AxisType), rdcmTypeSize(c.DataType)
 		for row := range c.Rows {
-			name := fmt.Sprintf("T%04X", c.Desc)
+			name := c.Name
+			if name == "" {
+				name = fmt.Sprintf("T%04X", c.Desc)
+			}
 			if c.Rows > 1 {
 				name += fmt.Sprintf("_v%d", row)
 			}
@@ -228,12 +234,23 @@ func rdcmSymbols(image []byte, defs *rdcmDefs) ([]*Symbol, AxisInformation, map[
 			XDescription: "temperature, " + t.ColUnit, YDescription: "request", ZDescription: t.Name + ", mA",
 		}
 	}
+	scalar := func(s rdcmScalar, suffix string, addr uint32) {
+		name := s.Name
+		if name == "" {
+			name = fmt.Sprintf("C%04X", s.Addr)
+		}
+		name += suffix
+		add(name, addr, 1, rdcmScalarType(s.Size), false)
+		if s.Description != "" {
+			axisInfo[name] = Axis{Z: name, ZDescription: s.Description}
+		}
+	}
 	for _, s := range defs.Scalars {
-		add(fmt.Sprintf("C%04X", s.Addr), s.Addr, 1, rdcmScalarType(s.Size), false)
+		scalar(s, "", s.Addr)
 	}
 	for _, s := range defs.VariantScalars {
 		for v := range defs.Variants {
-			add(fmt.Sprintf("C%04X_v%d", s.Addr, v), s.Addr+uint32(v*s.Size), 1, rdcmScalarType(s.Size), false)
+			scalar(s, fmt.Sprintf("_v%d", v), s.Addr+uint32(v*s.Size))
 		}
 	}
 	return symbols, axisInfo, reversed

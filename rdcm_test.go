@@ -36,9 +36,9 @@ func TestRDCMRead(t *testing.T) {
 			t.Fatalf("version %q", f.Version())
 		}
 		for name, want := range map[string][]int{
-			"T70B8_v0.x":                {-32768, -3, 0, 3, 6, 14, 28, 80, 32767},
-			"T6092":                     {51, 51, 2048, 2560},
-			"CoilCurrentClutch.request": {0, 195, 391, 977, 1953, 2930, 3906, 4883, 5859},
+			"ClutchRefCal.AccelTrqShare_v0.x": {-32768, -3, 0, 3, 6, 14, 28, 80, 32767},
+			"ELSDSlipCal.LRDiffAllowSpd":      {51, 51, 2048, 2560},
+			"CoilCurrentClutch.request":       {0, 195, 391, 977, 1953, 2930, 3906, 4883, 5859},
 		} {
 			if got := f.GetByName(name).Ints(); !slices.Equal(got, want) {
 				t.Fatalf("%s = %v, want %v", name, got, want)
@@ -54,6 +54,9 @@ func TestRDCMRead(t *testing.T) {
 		}
 		curves := 0
 		for _, s := range f.Symbols() {
+			if f.GetByName(s.Name) != s {
+				t.Errorf("symbol name %s used twice", s.Name)
+			}
 			ax := GetInfo(ECU_RDCM, s.Name)
 			if ax.X == "" || ax.Y != "" {
 				continue
@@ -94,7 +97,7 @@ func TestRDCMSaveEdited(t *testing.T) {
 			}
 			return v[i]
 		}
-		curve := edit("T70B8_v0", 2, 10)
+		curve := edit("ClutchRefCal.AccelTrqShare_v0", 2, 10)
 		table := edit("CoilCurrentClutch", 0, 1)
 		out, err := f.Byte()
 		if err != nil {
@@ -116,8 +119,8 @@ func TestRDCMSaveEdited(t *testing.T) {
 		if sum != rdcmAppSum {
 			t.Fatalf("application sum %04X", sum)
 		}
-		if v := g.GetByName("T70B8_v0").Ints()[2]; v != curve {
-			t.Fatalf("T70B8_v0[2] = %d after reload, want %d", v, curve)
+		if v := g.GetByName("ClutchRefCal.AccelTrqShare_v0").Ints()[2]; v != curve {
+			t.Fatalf("ClutchRefCal.AccelTrqShare_v0[2] = %d after reload, want %d", v, curve)
 		}
 		if v := g.GetByName("CoilCurrentClutch").Ints()[0]; v != table {
 			t.Fatalf("CoilCurrentClutch[0] = %d after reload, want %d", v, table)
